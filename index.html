@@ -857,6 +857,7 @@ svg {
 <script>
 // ====== SOZLAMALAR ======
 var TG = "mmbilol20";
+var TG_GAMES = "masteruz1313";
 
 // ====== TARJIMALAR ======
 var T = {
@@ -1246,7 +1247,8 @@ function bind() {
     if (d.v === "user" && v.charAt(0) !== "@") v = "@" + v;
     var m = tr("msg") + ":\n" + title(k) + ": " + name + "\n" +
             tr("price") + ": " + fmt(it[1]) + "\n" + tr(d.f) + ": " + v;
-    window.open("https://t.me/" + TG + "?text=" + encodeURIComponent(m), "_blank");
+    var to = PARENT[k] === "games" ? TG_GAMES : TG;
+    window.open("https://t.me/" + to + "?text=" + encodeURIComponent(m), "_blank");
   };
   refresh();
 }
@@ -1264,7 +1266,7 @@ function render(reset) {
   } else {
     app.innerHTML = home();
   }
-  document.getElementById("foot").innerHTML = tr("foot") + "<br>" + tr("supn") +
+  document.getElementById("foot").innerHTML = tr("foot").replace("@" + TG, "@" + ((S.key === "games" || PARENT[S.key] === "games") ? TG_GAMES : TG)) + "<br>" + tr("supn") +
     ' <a href="https://t.me/mrdjnvvw" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:700;text-decoration:none">@mrdjnvvw</a>';
   document.getElementById("supt").textContent = tr("sup");
   [].forEach.call(document.querySelectorAll("#langs button"), function (b) {
