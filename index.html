@@ -731,6 +731,25 @@ input.bad {
   width: 20px;
   height: 20px;
 }
+/* ===== SUPPORT TUGMASI ===== */
+.sup {
+  position: fixed;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: linear-gradient(110deg, #2a8cff, #7b4bff);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--acc2) 40%, transparent);
+  transition: transform .2s, box-shadow .2s;
+}
+.sup:hover {
+  transform: translateY(-3px) scale(1.05);
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
@@ -785,6 +804,7 @@ svg {
   </div>
   <div id="app"></div>
   <div class="foot" id="foot"></div>
+  <a class="sup" href="https://t.me/mrdjnvvw" target="_blank" rel="noopener">🛡️ <span id="supt"></span></a>
 </div>
 <script>
 // ====== SOZLAMALAR ======
@@ -816,7 +836,9 @@ var T = {
     fUser: "Telegram username", fRecv: "Qabul qiluvchi username",
     fRb: "Roblox akkaunt nikingiz", fId: "PUBG Mobile ID",
     phId: "Masalan: 5123456789",
-    pop: "Ommabop"
+    pop: "Ommabop",
+    sup: "Yordam",
+    supn: "Muammo bo’lsa, support bilan bog’laning:"
   },
   ru: {
     sub: "Выберите нужный раздел. Заказ быстро оформляется через Telegram.",
@@ -842,7 +864,9 @@ var T = {
     fUser: "Telegram username", fRecv: "Username получателя",
     fRb: "Ник аккаунта Roblox", fId: "PUBG Mobile ID",
     phId: "Например: 5123456789",
-    pop: "Популярный"
+    pop: "Популярный",
+    sup: "Поддержка",
+    supn: "Если возникла проблема, свяжитесь с поддержкой:"
   },
   en: {
     sub: "Choose a section. Your order is placed quickly through Telegram.",
@@ -868,7 +892,9 @@ var T = {
     fUser: "Telegram username", fRecv: "Recipient username",
     fRb: "Roblox account nickname", fId: "PUBG Mobile ID",
     phId: "Example: 5123456789",
-    pop: "Popular"
+    pop: "Popular",
+    sup: "Support",
+    supn: "If there’s a problem, contact support:"
   }
 };
 
@@ -1142,7 +1168,9 @@ function render(reset) {
   } else {
     app.innerHTML = home();
   }
-  document.getElementById("foot").textContent = tr("foot");
+  document.getElementById("foot").innerHTML = tr("foot") + "<br>" + tr("supn") +
+    ' <a href="https://t.me/mrdjnvvw" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:700;text-decoration:none">@mrdjnvvw</a>';
+  document.getElementById("supt").textContent = tr("sup");
   [].forEach.call(document.querySelectorAll("#langs button"), function (b) {
     b.classList.toggle("on", b.dataset.l === S.lang);
   });
