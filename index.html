@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Digital Shop – Stars, Premium, Gift, Robux, UC</title>
+<meta name="claude:search" content="Raqamli mahsulotlar do’koni: Telegram Stars, Premium, sovg’alar, Roblox Robux va PUBG Mobile UC. Uch tilli (o’zbek, rus, ingliz), qora va oq rejim, ID va username tekshiruvi. Buyurtma Telegram orqali yuboriladi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f3f5fa;
+  --card: #ffffff;
+  --line: #dfe4ee;
+  --tx: #10141f;
+  --mut: #5d6679;
+  --acc: #e8a317;
+  --acc2: #2a8cff;
+  --ok: #1f9d55;
+  --bad: #e5484d;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0e15;
+    --card: #141923;
+    --line: #242c3b;
+    --tx: #f2f5fb;
+    --mut: #8c96aa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0e15;
+  --card: #141923;
+  --line: #242c3b;
+  --tx: #f2f5fb;
+  --mut: #8c96aa;
+  color-scheme: dark;
+}
+html {
+  height: 100%;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--tx);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  transition: background .2s, color .2s;
+}
+.w {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px 16px 60px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.logo {
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none;
+  color: var(--tx);
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.langs {
+  display: flex;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.langs button {
+  border: 0;
+  background: transparent;
+  color: var(--mut);
+  padding: 8px 11px;
+  font: 700 13px inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+.langs button.on {
+  background: var(--acc2);
+  color: #fff;
+}
+.theme {
+  width: 40px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--tx);
+  font-size: 18px;
+  cursor: pointer;
+}
+h1 {
+  font-size: 26px;
+  margin: 6px 0 4px;
+}
+h2 {
+  font-size: 18px;
+  margin: 22px 0 8px;
+}
+p {
+  color: var(--mut);
+  margin: 6px 0;
+}
+.back {
+  display: inline-block;
+  color: var(--acc2);
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.tile {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  transition: .15s;
+}
+.tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--acc);
+}
+.tile .ic {
+  font-size: 34px;
+}
+.tile b {
+  display: block;
+  font-size: 18px;
+  margin-top: 6px;
+}
+.tile span {
+  color: var(--mut);
+  font-size: 14px;
+}
+.list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+}
+.opt.on {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 25%, transparent);
+}
+.opt .n {
+  font-weight: 700;
+  font-size: 17px;
+  flex: 1;
+}
+.opt .n small {
+  display: block;
+  color: var(--mut);
+  font-weight: 400;
+  font-size: 13px;
+}
+.opt .p {
+  font-weight: 700;
+  color: var(--acc);
+  white-space: nowrap;
+}
+.g2 {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+.gift {
+  flex-direction: column;
+  text-align: center;
+  gap: 4px;
+}
+.gift .e {
+  font-size: 38px;
+}
+.box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 18px;
+}
+label {
+  font-weight: 600;
+  font-size: 14px;
+}
+input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--tx);
+  font: inherit;
+}
+input:focus {
+  outline: none;
+  border-color: var(--acc2);
+}
+input.good {
+  border-color: var(--ok);
+}
+input.bad {
+  border-color: var(--bad);
+}
+.st {
+  min-height: 22px;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.st.good {
+  color: var(--ok);
+}
+.st.bad {
+  color: var(--bad);
+}
+.buy {
+  width: 100%;
+  margin-top: 14px;
+  padding: 15px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2a8cff, #1b6fe0);
+  color: #fff;
+  font: 700 17px inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+.buy:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.sum {
+  margin-top: 12px;
+  color: var(--mut);
+  font-size: 14px;
+}
+.sum b {
+  color: var(--tx);
+}
+.info li {
+  margin: 6px 0;
+  color: var(--mut);
+}
+.foot {
+  margin-top: 30px;
+  text-align: center;
+  color: var(--mut);
+  font-size: 13px;
+}
+.badge {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 16%, transparent);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+svg {
+  vertical-align: middle;
+}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top">
+    <a class="logo" href="#home">🎮 Digital Shop</a>
+    <div class="tools">
+      <div class="langs" id="langs">
+        <button data-l="uz">UZ</button>
+        <button data-l="ru">RU</button>
+        <button data-l="en">EN</button>
+      </div>
+      <button class="theme" id="theme" aria-label="theme">🌙</button>
+    </div>
+  </div>
+  <div id="app"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+// ====== SOZLAMALAR ======
+var TG = "mmbilol20";
+
+// ====== TARJIMALAR ======
+var T = {
+  uz: {
+    sub: "Kerakli bo’limni tanlang. Buyurtma Telegram orqali tez rasmiylashtiriladi.",
+    go: "Narxlar va buyurtma →",
+    back: "← Bosh sahifa",
+    pick: "Avval paketni tanlang.",
+    chosen: "Tanlandi",
+    buy: "Telegram orqali sotib olish",
+    info: "Ma’lumot",
+    good: "✓ To’g’ri",
+    bad: "✗ Noto’g’ri",
+    hintUser: "Username 5–32 belgi: harf, raqam yoki _ . Harf bilan boshlansin.",
+    hintRb: "Nik 3–20 belgi: harf, raqam yoki _ . Chetida _ bo’lmasin.",
+    hintId: "ID faqat raqam, 8–12 ta.",
+    perMonth: "oyiga",
+    month: "oy",
+    bonus: "bonus",
+    msg: "Salom! Buyurtma",
+    price: "Narxi",
+    foot: "Buyurtma @" + TG + " orqali tasdiqlanadi.",
+    stars: "Telegram Stars", premium: "Telegram Premium", gifts: "Telegram sovg’alari",
+    robux: "Roblox Robux", pubg: "PUBG Mobile UC",
+    fUser: "Telegram username", fRecv: "Qabul qiluvchi username",
+    fRb: "Roblox akkaunt nikingiz", fId: "PUBG Mobile ID",
+    phId: "Masalan: 5123456789",
+    pop: "Ommabop"
+  },
+  ru: {
+    sub: "Выберите нужный раздел. Заказ быстро оформляется через Telegram.",
+    go: "Цены и заказ →",
+    back: "← Главная",
+    pick: "Сначала выберите пакет.",
+    chosen: "Выбрано",
+    buy: "Купить через Telegram",
+    info: "Информация",
+    good: "✓ Верно",
+    bad: "✗ Неверно",
+    hintUser: "Username 5–32 символа: буквы, цифры или _ . Начинается с буквы.",
+    hintRb: "Ник 3–20 символов: буквы, цифры или _ . Без _ по краям.",
+    hintId: "ID только цифры, 8–12 штук.",
+    perMonth: "в месяц",
+    month: "мес.",
+    bonus: "бонус",
+    msg: "Здравствуйте! Заказ",
+    price: "Цена",
+    foot: "Заказ подтверждается через @" + TG + ".",
+    stars: "Telegram Stars", premium: "Telegram Premium", gifts: "Подарки Telegram",
+    robux: "Roblox Robux", pubg: "PUBG Mobile UC",
+    fUser: "Telegram username", fRecv: "Username получателя",
+    fRb: "Ник аккаунта Roblox", fId: "PUBG Mobile ID",
+    phId: "Например: 5123456789",
+    pop: "Популярный"
+  },
+  en: {
+    sub: "Choose a section. Your order is placed quickly through Telegram.",
+    go: "Prices and order →",
+    back: "← Home",
+    pick: "Pick a package first.",
+    chosen: "Selected",
+    buy: "Buy via Telegram",
+    info: "Information",
+    good: "✓ Correct",
+    bad: "✗ Incorrect",
+    hintUser: "Username: 5–32 chars, letters, digits or _ . Must start with a letter.",
+    hintRb: "Nickname: 3–20 chars, letters, digits or _ . No _ at the ends.",
+    hintId: "ID must be digits only, 8–12 long.",
+    perMonth: "per month",
+    month: "mo.",
+    bonus: "bonus",
+    msg: "Hello! Order",
+    price: "Price",
+    foot: "Orders are confirmed via @" + TG + ".",
+    stars: "Telegram Stars", premium: "Telegram Premium", gifts: "Telegram Gifts",
+    robux: "Roblox Robux", pubg: "PUBG Mobile UC",
+    fUser: "Telegram username", fRecv: "Recipient username",
+    fRb: "Roblox account nickname", fId: "PUBG Mobile ID",
+    phId: "Example: 5123456789",
+    pop: "Popular"
+  }
+};
+
+// ====== MA'LUMOT MATNLARI ======
+var INFO = {
+  stars: {
+    uz: ["Stars — Telegram ichidagi rasmiy raqamli valyuta.",
+         "Bot, mini-ilova va kanallardagi pullik kontent uchun ishlatiladi.",
+         "Stars ko’rsatilgan username’ga o’tkaziladi. Username to’g’ri ekanini tekshiring."],
+    ru: ["Stars — официальная цифровая валюта внутри Telegram.",
+         "Используются для платного контента в ботах, мини-приложениях и каналах.",
+         "Stars зачисляются на указанный username. Проверьте, что он верный."],
+    en: ["Stars are Telegram’s official in-app digital currency.",
+         "Used for paid content in bots, mini apps and channels.",
+         "Stars are sent to the username you enter. Double-check it."]
+  },
+  premium: {
+    uz: ["Reklamasiz tajriba, 4 GB gacha fayl yuborish, tezroq yuklash.",
+         "Eksklyuziv stikerlar, reaksiyalar va boshqa imkoniyatlar.",
+         "Obuna ko’rsatilgan username’ga faollashtiriladi. Muddat uzun bo’lsa, oyiga narx arzonroq."],
+    ru: ["Без рекламы, файлы до 4 ГБ, более быстрая загрузка.",
+         "Эксклюзивные стикеры, реакции и другие возможности.",
+         "Подписка активируется на указанный username. Чем длиннее срок, тем дешевле в месяц."],
+    en: ["No ads, files up to 4 GB, faster downloads.",
+         "Exclusive stickers, reactions and more.",
+         "Subscription is activated on the username you enter. Longer plans cost less per month."]
+  },
+  gifts: {
+    uz: ["Do’stingizga Telegram ichida chiroyli sovg’a yuboring.",
+         "Qabul qiluvchi siz yuborganingizni bilmaydi — sovg’a anonim keladi.",
+         "Sovg’a qabul qiluvchining username’iga yuboriladi."],
+    ru: ["Отправьте другу красивый подарок прямо в Telegram.",
+         "Получатель не узнает, что это вы — подарок приходит анонимно.",
+         "Подарок отправляется на username получателя."],
+    en: ["Send a friend a nice gift right inside Telegram.",
+         "The recipient won’t know it was you — the gift arrives anonymously.",
+         "The gift is sent to the recipient’s username."]
+  },
+  robux: {
+    uz: ["Robux — Roblox’dagi asosiy valyuta: kiyim, aksessuar va o’yin imkoniyatlari uchun.",
+         "Buyurtma uchun faqat akkaunt nikingiz kerak. Parolni hech kimga bermang.",
+         "Robux to’lovdan keyin akkauntingizga o’tkaziladi. Nik to’g’ri yozilganini tekshiring."],
+    ru: ["Robux — основная валюта Roblox: одежда, аксессуары и возможности в играх.",
+         "Для заказа нужен только ник аккаунта. Никому не передавайте пароль.",
+         "Robux зачисляются после оплаты. Проверьте правильность ника."],
+    en: ["Robux is Roblox’s main currency for clothes, accessories and in-game perks.",
+         "Only your account nickname is needed. Never share your password.",
+         "Robux is delivered after payment. Make sure the nickname is correct."]
+  },
+  pubg: {
+    uz: ["UC (Unknown Cash) — PUBG Mobile valyutasi: Royale Pass, skin va to’plamlar uchun.",
+         "ID’ni o’yinda profilingiz ostidan topasiz. ID xato bo’lsa, UC boshqa akkauntga ketishi mumkin.",
+         "UC to’lovdan so’ng ID’ingizga tushiriladi."],
+    ru: ["UC (Unknown Cash) — валюта PUBG Mobile: Royale Pass, скины и наборы.",
+         "ID находится в игре под вашим профилем. При ошибке в ID UC может уйти на чужой аккаунт.",
+         "UC зачисляются на ваш ID после оплаты."],
+    en: ["UC (Unknown Cash) is PUBG Mobile’s currency: Royale Pass, skins and bundles.",
+         "Find your ID in-game under your profile. A wrong ID may send UC to another account.",
+         "UC is delivered to your ID after payment."]
+  }
+};
+
+// ====== MAHSULOTLAR ======
+var GIFT_NAMES = {
+  uz: ["Yurak", "Ayiqcha", "Sovg’a qutisi", "Atirgul", "Tort", "Guldasta", "Raketa", "Shampan", "Kubok", "Uzuk", "Olmos"],
+  ru: ["Сердце", "Мишка", "Коробка", "Роза", "Торт", "Букет", "Ракета", "Шампанское", "Кубок", "Кольцо", "Алмаз"],
+  en: ["Heart", "Teddy", "Gift box", "Rose", "Cake", "Bouquet", "Rocket", "Champagne", "Trophy", "Ring", "Diamond"]
+};
+var D = {
+  stars: {
+    e: "⭐", f: "fUser", ph: "@username", unit: "Stars", v: "user",
+    items: [[50, 13790], [75, 19190], [100, 24490], [150, 35090], [200, 46000], [250, 58000], [350, 78000], [500, 117000]]
+  },
+  premium: {
+    e: "💎", f: "fUser", ph: "@username", unit: "", v: "user",
+    items: [[3, 180000, 60000, "🎁"], [6, 234690, 39115, "📦"], [12, 425000, 35417, "💎"]]
+  },
+  gifts: {
+    e: "🎁", f: "fRecv", ph: "@username", unit: "", v: "user",
+    emo: ["❤️", "🧸", "🎁", "🌹", "🎂", "💐", "🚀", "🍾", "🏆", "💍", "💎"],
+    items: [[0, 5690], [1, 5690], [2, 7990], [3, 7990], [4, 13790], [5, 13790],
+            [6, 13790], [7, 13790], [8, 24990], [9, 24990], [10, 24990]]
+  },
+  robux: {
+    e: "🟡", f: "fRb", ph: "Roblox nick", unit: "Robux", v: "rb", icon: "robux",
+    items: [[50, 12769], [100, 20989], [500, 75424], [800, 135452], [1000, 150945], [1500, 300763]]
+  },
+  pubg: {
+    e: "🎯", f: "fId", ph: "5123456789", unit: "UC", v: "id", icon: "uc",
+    items: [[30, 10745], [60, 14254], ["300 + 25", 65674, 25]]
+  }
+};
+
+// ====== IKONKALAR ======
+var ICONS = {
+  robux: '<svg width="34" height="34" viewBox="0 0 40 40"><polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="#e8a317" stroke="#8a5d00" stroke-width="2"/><rect x="13" y="13" width="14" height="14" rx="3" fill="#fff6dc" transform="rotate(15 20 20)"/><rect x="17" y="17" width="6" height="6" rx="1" fill="#e8a317" transform="rotate(15 20 20)"/></svg>',
+  uc: '<svg width="34" height="34" viewBox="0 0 40 40"><rect x="3" y="9" width="34" height="22" rx="5" fill="#d9a62e" stroke="#6b4c06" stroke-width="2"/><text x="20" y="25" text-anchor="middle" font-size="13" font-weight="900" font-family="Arial" fill="#2a1d00">UC</text></svg>'
+};
+
+// ====== HOLAT ======
+var S = { lang: "uz", theme: "", sel: -1, val: "", key: "home" };
+
+function load() {
+  try {
+    var l = localStorage.getItem("shop_lang");
+    var t = localStorage.getItem("shop_theme");
+    if (l && T[l]) S.lang = l;
+    if (t) S.theme = t;
+  } catch (e) {}
+  if (!S.theme) {
+    S.theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+}
+function save() {
+  try {
+    localStorage.setItem("shop_lang", S.lang);
+    localStorage.setItem("shop_theme", S.theme);
+  } catch (e) {}
+}
+
+// ====== YORDAMCHI FUNKSIYALAR ======
+function tr(k) {
+  return T[S.lang][k];
+}
+function fmt(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so’m";
+}
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  });
+}
+function title(k) {
+  return tr(k);
+}
+
+// ====== TEKSHIRUV (to'g'ri / noto'g'ri) ======
+function check(type, raw) {
+  var v = raw.trim();
+  if (!v) return { ok: false, empty: true };
+  if (type === "user") {
+    var u = v.replace(/^@/, "");
+    return { ok: /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(u) && !/__/.test(u), hint: tr("hintUser") };
+  }
+  if (type === "rb") {
+    return { ok: /^[A-Za-z0-9_]{3,20}$/.test(v) && !/^_|_$/.test(v), hint: tr("hintRb") };
+  }
+  return { ok: /^\d{8,12}$/.test(v), hint: tr("hintId") };
+}
+
+// ====== SAHIFALAR ======
+function home() {
+  var h = "<h1>Digital Shop</h1><p>" + tr("sub") + '</p><div class="grid">';
+  Object.keys(D).forEach(function (k) {
+    var d = D[k];
+    h += '<a class="tile" href="#' + k + '"><div class="ic">' + (d.icon ? ICONS[d.icon] : d.e) +
+         "</div><b>" + title(k) + "</b><span>" + tr("go") + "</span></a>";
+  });
+  return h + "</div>";
+}
+
+function optHtml(k, it, i) {
+  var d = D[k];
+  var on = i === S.sel ? " on" : "";
+  if (k === "gifts") {
+    return '<button class="opt gift' + on + '" data-i="' + i + '"><span class="e">' + d.emo[it[0]] +
+           "</span><b>" + GIFT_NAMES[S.lang][it[0]] + '</b><span class="p">' + fmt(it[1]) + "</span></button>";
+  }
+  if (k === "premium") {
+    return '<button class="opt' + on + '" data-i="' + i + '"><span style="font-size:30px">' + it[3] +
+           '</span><span class="n">' + it[0] + " " + tr("month") + "<small>" + tr("perMonth") + " " +
+           fmt(it[2]) + '</small></span><span class="p">' + fmt(it[1]) + "</span></button>";
+  }
+  var sub = it[2] ? "<small>+" + it[2] + " " + tr("bonus") + "</small>" : "";
+  var badge = (k === "stars" && it[0] === 250) ? ' <em class="badge">' + tr("pop") + "</em>" : "";
+  return '<button class="opt' + on + '" data-i="' + i + '"><span>' + (d.icon ? ICONS[d.icon] : "⭐") +
+         '</span><span class="n">' + it[0] + " " + d.unit + badge + sub + '</span><span class="p">' +
+         fmt(it[1]) + "</span></button>";
+}
+
+function page(k) {
+  var d = D[k];
+  var h = '<a class="back" href="#home">' + tr("back") + "</a>";
+  h += "<h1>" + (d.icon ? "" : d.e + " ") + title(k) + "</h1>";
+  h += '<div class="list' + (k === "gifts" ? " g2" : "") + '" id="opts">';
+  d.items.forEach(function (it, i) {
+    h += optHtml(k, it, i);
+  });
+  h += "</div>";
+  h += '<div class="box"><label for="f">' + tr(d.f) + "</label>";
+  h += '<input id="f" autocomplete="off" spellcheck="false" placeholder="' + (k === "pubg" ? tr("phId") : d.ph) + '"' +
+       (d.v === "id" ? ' inputmode="numeric"' : "") + ' value="' + esc(S.val) + '">';
+  h += '<div class="st" id="st"></div>';
+  h += '<div class="sum" id="sum"></div>';
+  h += '<button class="buy" id="buy" disabled>' + tr("buy") + "</button></div>";
+  h += "<h2>" + tr("info") + '</h2><ul class="info">';
+  INFO[k][S.lang].forEach(function (x) {
+    h += "<li>" + x + "</li>";
+  });
+  return h + "</ul>";
+}
+
+// ====== YANGILASH ======
+function refresh() {
+  var k = S.key;
+  if (!D[k]) return;
+  var d = D[k];
+  var f = document.getElementById("f");
+  var st = document.getElementById("st");
+  var sum = document.getElementById("sum");
+  var buy = document.getElementById("buy");
+  var r = check(d.v, f.value);
+  f.className = r.empty ? "" : r.ok ? "good" : "bad";
+  st.className = "st " + (r.empty ? "" : r.ok ? "good" : "bad");
+  st.textContent = r.empty ? "" : r.ok ? tr("good") : tr("bad") + " — " + r.hint;
+  if (S.sel >= 0) {
+    var it = d.items[S.sel];
+    var name = k === "gifts" ? GIFT_NAMES[S.lang][it[0]] :
+               k === "premium" ? it[0] + " " + tr("month") : it[0] + " " + d.unit;
+    sum.innerHTML = tr("chosen") + ": <b>" + name + "</b> — <b>" + fmt(it[1]) + "</b>";
+  } else {
+    sum.textContent = tr("pick");
+  }
+  buy.disabled = !(S.sel >= 0 && r.ok);
+}
+
+function bind() {
+  var k = S.key;
+  var d = D[k];
+  var opts = document.getElementById("opts");
+  var f = document.getElementById("f");
+  var buy = document.getElementById("buy");
+  opts.onclick = function (ev) {
+    var t = ev.target.closest(".opt");
+    if (!t) return;
+    S.sel = +t.dataset.i;
+    [].forEach.call(opts.children, function (c) {
+      c.classList.remove("on");
+    });
+    t.classList.add("on");
+    refresh();
+  };
+  f.oninput = function () {
+    S.val = f.value;
+    refresh();
+  };
+  buy.onclick = function () {
+    if (buy.disabled) return;
+    var it = d.items[S.sel];
+    var name = k === "gifts" ? GIFT_NAMES[S.lang][it[0]] :
+               k === "premium" ? it[0] + " " + tr("month") : it[0] + " " + d.unit;
+    var v = f.value.trim();
+    if (d.v === "user" && v.charAt(0) !== "@") v = "@" + v;
+    var m = tr("msg") + ":\n" + title(k) + ": " + name + "\n" +
+            tr("price") + ": " + fmt(it[1]) + "\n" + tr(d.f) + ": " + v;
+    window.open("https://t.me/" + TG + "?text=" + encodeURIComponent(m), "_blank");
+  };
+  refresh();
+}
+
+// ====== CHIZISH ======
+function render(reset) {
+  var app = document.getElementById("app");
+  if (reset) {
+    S.sel = -1;
+    S.val = "";
+  }
+  if (D[S.key]) {
+    app.innerHTML = page(S.key);
+    bind();
+  } else {
+    app.innerHTML = home();
+  }
+  document.getElementById("foot").textContent = tr("foot");
+  [].forEach.call(document.querySelectorAll("#langs button"), function (b) {
+    b.classList.toggle("on", b.dataset.l === S.lang);
+  });
+  document.documentElement.lang = S.lang;
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", S.theme);
+  document.getElementById("theme").textContent = S.theme === "dark" ? "☀️" : "🌙";
+}
+
+function route() {
+  var k = (location.hash || "#home").slice(1);
+  S.key = D[k] ? k : "home";
+  render(true);
+  window.scrollTo(0, 0);
+}
+
+// ====== BOSHLASH ======
+document.getElementById("langs").onclick = function (ev) {
+  var b = ev.target.closest("button");
+  if (!b) return;
+  S.lang = b.dataset.l;
+  save();
+  render(false);
+};
+document.getElementById("theme").onclick = function () {
+  S.theme = S.theme === "dark" ? "light" : "dark";
+  save();
+  applyTheme();
+};
+window.addEventListener("hashchange", route);
+load();
+applyTheme();
+route();
+</script>
+</body>
+</html>
