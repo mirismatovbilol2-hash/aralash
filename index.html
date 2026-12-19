@@ -335,7 +335,7 @@ body.lock {
 .orbit {
   position: absolute;
   inset: 0;
-  animation: spin 7s linear infinite;
+  animation: spin 2.4s linear infinite;
 }
 .o {
   position: absolute;
@@ -355,7 +355,7 @@ body.lock {
   justify-content: center;
   font-size: 42px;
   filter: drop-shadow(0 0 14px rgba(255, 200, 80, .55));
-  animation: counter 7s linear infinite;
+  animation: counter 2.4s linear infinite;
 }
 .oi svg {
   width: 52px;
@@ -402,7 +402,7 @@ body.lock {
   width: 0;
   border-radius: 99px;
   background: linear-gradient(90deg, #2a8cff, #b14bff, #e8a317);
-  animation: fill 3s linear forwards;
+  animation: fill 2s linear forwards;
 }
 @keyframes fill {
   to { width: 100%; }
@@ -731,6 +731,54 @@ input.bad {
   width: 20px;
   height: 20px;
 }
+/* ===== KIRISH: PREMIUM & STARS PORTLASHI ===== */
+.stage {
+  animation: zoomin 2s cubic-bezier(.2, .9, .2, 1) both;
+}
+@keyframes zoomin {
+  0% { transform: scale(.15) rotate(-140deg); opacity: 0; }
+  45% { transform: scale(1.12) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(123, 75, 255, .55), rgba(42, 140, 255, .25) 40%, transparent 68%);
+  animation: glowp 1s ease-in-out infinite alternate;
+}
+@keyframes glowp {
+  from { transform: scale(.85); opacity: .6; }
+  to { transform: scale(1.15); opacity: 1; }
+}
+.sp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 12px currentColor;
+  animation: burst 1.2s ease-out infinite;
+  animation-delay: var(--d);
+}
+@keyframes burst {
+  0% { transform: rotate(var(--r)) translateX(30px) scale(.4); opacity: 1; }
+  100% { transform: rotate(var(--r)) translateX(min(190px, 48vw)) scale(1.2); opacity: 0; }
+}
+/* ===== KATEGORIYA KARTALARI ===== */
+.tile.big {
+  padding: 26px 22px;
+}
+.tile.big .ic {
+  font-size: 46px;
+}
+.tile.big b {
+  font-size: 21px;
+}
 /* ===== SUPPORT TUGMASI ===== */
 .sup {
   position: fixed;
@@ -778,7 +826,7 @@ svg {
   <div class="stage">
     <div class="ring"></div>
     <div class="orbit" id="orbit"></div>
-    <div class="core">Premium<br>&amp;Gift</div>
+    <div class="core">Premium<br>&amp;Stars</div>
   </div>
   <div class="bar"><i></i></div>
 </div>
@@ -838,6 +886,9 @@ var T = {
     phId: "Masalan: 5123456789",
     pop: "Ommabop",
     sup: "Yordam",
+    tg: "Telegram", games: "O’yinlar", standoff: "Standoff 2 Gold",
+    tgsub: "Gift, Stars va Premium", gamesub: "Robux, UC va Standoff 2 Gold",
+    fSo: "Standoff 2 ID", hintSo: "ID faqat raqam, 7–12 ta.",
     supn: "Muammo bo’lsa, support bilan bog’laning:"
   },
   ru: {
@@ -866,6 +917,9 @@ var T = {
     phId: "Например: 5123456789",
     pop: "Популярный",
     sup: "Поддержка",
+    tg: "Telegram", games: "Игры", standoff: "Standoff 2 Gold",
+    tgsub: "Подарки, Stars и Premium", gamesub: "Robux, UC и Standoff 2 Gold",
+    fSo: "ID Standoff 2", hintSo: "ID только цифры, 7–12 штук.",
     supn: "Если возникла проблема, свяжитесь с поддержкой:"
   },
   en: {
@@ -894,6 +948,9 @@ var T = {
     phId: "Example: 5123456789",
     pop: "Popular",
     sup: "Support",
+    tg: "Telegram", games: "Games", standoff: "Standoff 2 Gold",
+    tgsub: "Gifts, Stars and Premium", gamesub: "Robux, UC and Standoff 2 Gold",
+    fSo: "Standoff 2 ID", hintSo: "ID must be digits only, 7–12 long.",
     supn: "If there’s a problem, contact support:"
   }
 };
@@ -954,6 +1011,17 @@ var INFO = {
     en: ["UC (Unknown Cash) is PUBG Mobile’s currency: Royale Pass, skins and bundles.",
          "Find your ID in-game under your profile. A wrong ID may send UC to another account.",
          "UC is delivered to your ID after payment."]
+  },
+  standoff: {
+    uz: ["Gold — Standoff 2 o’yinidagi asosiy valyuta: skinlar, keyslar va Battle Pass uchun.",
+         "ID’ni o’yin profilingizdan topasiz. ID xato bo’lsa, Gold boshqa akkauntga ketishi mumkin.",
+         "Gold to’lovdan so’ng akkauntingizga tushiriladi."],
+    ru: ["Gold — основная валюта Standoff 2: скины, кейсы и Battle Pass.",
+         "ID находится в профиле игры. При ошибке в ID Gold может уйти на чужой аккаунт.",
+         "Gold зачисляется на ваш аккаунт после оплаты."],
+    en: ["Gold is Standoff 2’s main currency for skins, cases and the Battle Pass.",
+         "Find your ID in your in-game profile. A wrong ID may send Gold to another account.",
+         "Gold is delivered to your account after payment."]
   }
 };
 
@@ -985,7 +1053,27 @@ var D = {
   pubg: {
     e: "🎯", f: "fId", ph: "5123456789", unit: "UC", v: "id", icon: "uc",
     items: [[30, 10745], [60, 14254], ["300 + 25", 65674, 25]]
+  },
+  standoff: {
+    e: "🔫", f: "fSo", ph: "12345678", unit: "Gold", v: "so", icon: "gold",
+    items: [[100, 30000], [500, 110000], [1000, 170000], [3000, 385000]]
   }
+};
+
+// ====== MENYU TUZILMASI ======
+var MENU = {
+  home: ["tg", "games"],
+  tg: ["stars", "premium", "gifts"],
+  games: ["robux", "pubg", "standoff"]
+};
+var CAT = {
+  tg: { e: "✈️", s: "tgsub" },
+  games: { e: "🎮", s: "gamesub" }
+};
+var PARENT = {
+  stars: "tg", premium: "tg", gifts: "tg",
+  robux: "games", pubg: "games", standoff: "games",
+  tg: "home", games: "home"
 };
 
 // ====== IKONKALAR ======
@@ -993,6 +1081,8 @@ var ICONS = {
   robux: '<svg width="34" height="34" viewBox="0 0 40 40"><polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="#e8a317" stroke="#8a5d00" stroke-width="2"/><rect x="13" y="13" width="14" height="14" rx="3" fill="#fff6dc" transform="rotate(15 20 20)"/><rect x="17" y="17" width="6" height="6" rx="1" fill="#e8a317" transform="rotate(15 20 20)"/></svg>',
   uc: '<svg width="34" height="34" viewBox="0 0 40 40"><rect x="3" y="9" width="34" height="22" rx="5" fill="#d9a62e" stroke="#6b4c06" stroke-width="2"/><text x="20" y="25" text-anchor="middle" font-size="13" font-weight="900" font-family="Arial" fill="#2a1d00">UC</text></svg>'
 };
+
+ICONS.gold = '<svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#f5c542" stroke="#9a6b00" stroke-width="2.5"/><circle cx="20" cy="20" r="11" fill="none" stroke="#9a6b00" stroke-width="1.5"/><text x="20" y="25" text-anchor="middle" font-size="14" font-weight="900" font-family="Arial" fill="#7a5200">G</text></svg>';
 
 // ====== HOLAT ======
 var S = { lang: "uz", theme: "", sel: -1, val: "", key: "home" };
@@ -1042,16 +1132,22 @@ function check(type, raw) {
   if (type === "rb") {
     return { ok: /^[A-Za-z0-9_]{3,20}$/.test(v) && !/^_|_$/.test(v), hint: tr("hintRb") };
   }
+  if (type === "so") {
+    return { ok: /^\d{7,12}$/.test(v), hint: tr("hintSo") };
+  }
   return { ok: /^\d{8,12}$/.test(v), hint: tr("hintId") };
 }
 
 // ====== SAHIFALAR ======
 function home() {
-  var h = "<h1>Premium&amp;Gift</h1><p>" + tr("sub") + '</p><div class="grid">';
-  Object.keys(D).forEach(function (k) {
-    var d = D[k];
-    h += '<a class="tile" href="#' + k + '"><div class="ic">' + (d.icon ? ICONS[d.icon] : d.e) +
-         "</div><b>" + title(k) + "</b><span>" + tr("go") + "</span></a>";
+  var top = S.key === "home";
+  var h = (top ? "" : '<a class="back" href="#home">' + tr("back") + "</a>") +
+          "<h1>" + (top ? "Premium&amp;Gift" : title(S.key)) + "</h1><p>" + tr("sub") + '</p><div class="grid">';
+  (MENU[S.key] || MENU.home).forEach(function (k) {
+    var d = D[k] || CAT[k];
+    var sub = D[k] ? tr("go") : tr(CAT[k].s);
+    h += '<a class="tile big" href="#' + k + '"><div class="ic">' + (d.icon ? ICONS[d.icon] : d.e) +
+         "</div><b>" + title(k) + "</b><span>" + sub + "</span></a>";
   });
   return h + "</div>";
 }
@@ -1077,7 +1173,7 @@ function optHtml(k, it, i) {
 
 function page(k) {
   var d = D[k];
-  var h = '<a class="back" href="#home">' + tr("back") + "</a>";
+  var h = '<a class="back" href="#' + PARENT[k] + '">' + tr("back") + "</a>";
   h += "<h1>" + (d.icon ? "" : d.e + " ") + title(k) + "</h1>";
   h += '<div class="list' + (k === "gifts" ? " g2" : "") + '" id="opts">';
   d.items.forEach(function (it, i) {
@@ -1086,7 +1182,7 @@ function page(k) {
   h += "</div>";
   h += '<div class="box"><label for="f">' + tr(d.f) + "</label>";
   h += '<input id="f" autocomplete="off" spellcheck="false" placeholder="' + (k === "pubg" ? tr("phId") : d.ph) + '"' +
-       (d.v === "id" ? ' inputmode="numeric"' : "") + ' value="' + esc(S.val) + '">';
+       (d.v === "id" || d.v === "so" ? ' inputmode="numeric"' : "") + ' value="' + esc(S.val) + '">';
   h += '<div class="st" id="st"></div>';
   h += '<div class="sum" id="sum"></div>';
   h += '<button class="buy" id="buy" disabled>' + tr("buy") + "</button></div>";
@@ -1184,7 +1280,7 @@ function applyTheme() {
 
 function route() {
   var k = (location.hash || "#home").slice(1);
-  S.key = D[k] ? k : "home";
+  S.key = (D[k] || CAT[k]) ? k : "home";
   render(true);
   window.scrollTo(0, 0);
 }
@@ -1212,7 +1308,18 @@ route();
   var intro = document.getElementById("intro");
   var gate = document.getElementById("gate");
   var orbit = document.getElementById("orbit");
-  var items = ["⭐", ICONS.uc, ICONS.robux, "🎁", "💎"];
+  var items = ["⭐", "💎", "⭐", "💎", "✨"];
+  var stage = document.querySelector(".stage");
+  for (var s = 0; s < 18; s++) {
+    var p = document.createElement("i");
+    var col = ["#ffd35c", "#7b4bff", "#2a8cff"][s % 3];
+    p.className = "sp";
+    p.style.background = col;
+    p.style.color = col;
+    p.style.setProperty("--r", (s * 20) + "deg");
+    p.style.setProperty("--d", ((s % 6) * 0.15) + "s");
+    stage.appendChild(p);
+  }
   items.forEach(function (h, i) {
     var o = document.createElement("div");
     o.className = "o";
@@ -1232,10 +1339,10 @@ route();
   setTimeout(function () {
     intro.classList.add("out");
     gate.classList.add("show");
-  }, 3000);
+  }, 2000);
   setTimeout(function () {
     intro.style.display = "none";
-  }, 3700);
+  }, 2700);
   gate.onclick = function (ev) {
     var b = ev.target.closest("button");
     if (!b) return;
