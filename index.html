@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<title>Digital Shop – Stars, Premium, Gift, Robux, UC</title>
+<title>Premium&amp;Gift – Stars, Premium, Gift, Robux, UC</title>
 <meta name="claude:search" content="Raqamli mahsulotlar do’koni: Telegram Stars, Premium, sovg’alar, Roblox Robux va PUBG Mobile UC. Uch tilli (o’zbek, rus, ingliz), qora va oq rejim, ID va username tekshiruvi. Buyurtma Telegram orqali yuboriladi.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -285,6 +285,458 @@ input.bad {
   color: var(--mut);
   font-size: 13px;
 }
+/* ===== KIRISH OYNASI ===== */
+body.lock {
+  overflow: hidden;
+}
+#intro,
+#gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: radial-gradient(circle at 50% 45%, rgba(42, 140, 255, .28), transparent 55%),
+              radial-gradient(circle at 20% 85%, rgba(177, 75, 255, .2), transparent 45%),
+              radial-gradient(circle at 85% 15%, rgba(232, 163, 23, .18), transparent 45%), #000;
+  transition: opacity .6s;
+}
+#intro.out {
+  opacity: 0;
+  pointer-events: none;
+}
+#gate {
+  opacity: 0;
+  pointer-events: none;
+}
+#gate.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+#gate.out {
+  opacity: 0;
+  pointer-events: none;
+}
+.stage {
+  position: relative;
+  width: min(300px, 78vw);
+  height: min(300px, 78vw);
+}
+.ring {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, .25);
+  animation: spin 14s linear infinite reverse;
+}
+.orbit {
+  position: absolute;
+  inset: 0;
+  animation: spin 7s linear infinite;
+}
+.o {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a)) translateX(min(118px, 31vw));
+}
+.oi {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  filter: drop-shadow(0 0 14px rgba(255, 200, 80, .55));
+  animation: counter 7s linear infinite;
+}
+.oi svg {
+  width: 52px;
+  height: 52px;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes counter {
+  from { transform: rotate(calc(-1 * var(--a))); }
+  to { transform: rotate(calc(-1 * var(--a) - 360deg)); }
+}
+.core {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #2a8cff, #b14bff, #e8a317, #2a8cff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: flow 3s linear infinite, beat 1.5s ease-in-out infinite;
+}
+@keyframes beat {
+  50% { transform: scale(1.08); }
+}
+.bar {
+  width: min(220px, 60vw);
+  height: 5px;
+  margin-top: 34px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .12);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2a8cff, #b14bff, #e8a317);
+  animation: fill 3s linear forwards;
+}
+@keyframes fill {
+  to { width: 100%; }
+}
+.gt {
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  padding: 0 20px;
+  margin-bottom: 22px;
+  color: rgba(255, 255, 255, .85);
+}
+.gb {
+  display: grid;
+  gap: 12px;
+  width: min(320px, 86vw);
+}
+.gb button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .07);
+  color: #fff;
+  font: 700 18px inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .2s, background .2s, border-color .2s;
+}
+.gb button span {
+  font-size: 28px;
+}
+.gb button:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: rgba(42, 140, 255, .25);
+  border-color: #2a8cff;
+}
+#gate.show .gb button {
+  animation: rise .5s cubic-bezier(.2, .8, .2, 1) both;
+}
+#gate.show .gb button:nth-child(2) {
+  animation-delay: .1s;
+}
+#gate.show .gb button:nth-child(3) {
+  animation-delay: .2s;
+}
+/* ===== ANIMATSIYALAR ===== */
+body {
+  overflow-x: hidden;
+}
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg i {
+  position: absolute;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .28;
+  will-change: transform;
+}
+.bg i:nth-child(1) {
+  background: #2a8cff;
+  top: -20vmax;
+  left: -15vmax;
+  animation: drift1 18s ease-in-out infinite alternate;
+}
+.bg i:nth-child(2) {
+  background: #e8a317;
+  bottom: -22vmax;
+  right: -18vmax;
+  animation: drift2 22s ease-in-out infinite alternate;
+}
+.bg i:nth-child(3) {
+  background: #b14bff;
+  top: 30%;
+  left: 40%;
+  width: 38vmax;
+  height: 38vmax;
+  opacity: .18;
+  animation: drift3 26s ease-in-out infinite alternate;
+}
+:root[data-theme="light"] .bg i {
+  opacity: .2;
+}
+@keyframes drift1 {
+  to { transform: translate(18vmax, 14vmax) scale(1.15); }
+}
+@keyframes drift2 {
+  to { transform: translate(-16vmax, -12vmax) scale(1.2); }
+}
+@keyframes drift3 {
+  to { transform: translate(-14vmax, 10vmax) scale(.85); }
+}
+.w {
+  position: relative;
+}
+.logo {
+  background: linear-gradient(90deg, #2a8cff, #b14bff, #e8a317, #2a8cff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: flow 6s linear infinite;
+}
+@keyframes flow {
+  to { background-position: 300% 0; }
+}
+h1 {
+  background: linear-gradient(90deg, var(--tx), #2a8cff 40%, #e8a317 70%, var(--tx));
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: flow 9s linear infinite;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+#app > *,
+.foot {
+  animation: rise .55s cubic-bezier(.2, .8, .2, 1) both;
+}
+.tile,
+.opt {
+  animation: rise .55s cubic-bezier(.2, .8, .2, 1) both;
+}
+.tile:nth-child(1), .opt:nth-child(1) { animation-delay: .05s; }
+.tile:nth-child(2), .opt:nth-child(2) { animation-delay: .12s; }
+.tile:nth-child(3), .opt:nth-child(3) { animation-delay: .19s; }
+.tile:nth-child(4), .opt:nth-child(4) { animation-delay: .26s; }
+.tile:nth-child(5), .opt:nth-child(5) { animation-delay: .33s; }
+.opt:nth-child(6) { animation-delay: .4s; }
+.opt:nth-child(7) { animation-delay: .47s; }
+.opt:nth-child(8) { animation-delay: .54s; }
+.opt:nth-child(9) { animation-delay: .61s; }
+.opt:nth-child(10) { animation-delay: .68s; }
+.opt:nth-child(11) { animation-delay: .75s; }
+.tile,
+.opt,
+.box {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.tile {
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, color-mix(in srgb, var(--acc) 28%, transparent) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .7s;
+}
+.tile:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--acc2) 30%, transparent);
+}
+.tile:hover::before {
+  transform: translateX(120%);
+}
+.tile .ic {
+  display: inline-block;
+  animation: float 3.4s ease-in-out infinite;
+}
+.tile:nth-child(2) .ic { animation-delay: .4s; }
+.tile:nth-child(3) .ic { animation-delay: .8s; }
+.tile:nth-child(4) .ic { animation-delay: 1.2s; }
+.tile:nth-child(5) .ic { animation-delay: 1.6s; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-8px) rotate(4deg); }
+}
+.opt {
+  transition: transform .2s, border-color .2s, box-shadow .25s;
+}
+.opt:hover {
+  transform: translateY(-3px);
+  border-color: var(--acc2);
+}
+.opt:active {
+  transform: scale(.97);
+}
+.opt.on {
+  animation: pop .4s cubic-bezier(.3, 1.6, .5, 1), glow 2.2s ease-in-out infinite;
+}
+@keyframes pop {
+  0% { transform: scale(.94); }
+  100% { transform: scale(1); }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 25%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--acc) 12%, transparent), 0 0 22px color-mix(in srgb, var(--acc) 35%, transparent); }
+}
+.gift .e {
+  display: inline-block;
+  transition: transform .3s;
+}
+.gift:hover .e {
+  transform: scale(1.25) rotate(-8deg);
+}
+.buy {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, #2a8cff, #7b4bff, #e8a317, #2a8cff);
+  background-size: 300% 100%;
+  animation: flow 7s linear infinite;
+  transition: transform .2s, box-shadow .2s;
+}
+.buy:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--acc2) 45%, transparent);
+}
+.buy:not(:disabled):active {
+  transform: scale(.98);
+}
+.buy:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .5), transparent);
+  transform: skewX(-20deg);
+  animation: shine 2.8s ease-in-out infinite;
+}
+@keyframes shine {
+  0% { left: -60%; }
+  60%, 100% { left: 140%; }
+}
+input {
+  transition: border-color .25s, box-shadow .25s;
+}
+input.good {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 18%, transparent);
+}
+input.bad {
+  animation: shake .35s;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--bad) 16%, transparent);
+}
+@keyframes shake {
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+.st.good,
+.st.bad {
+  animation: rise .3s both;
+}
+.theme,
+.langs button {
+  transition: transform .2s, background .2s;
+}
+.theme:hover {
+  transform: rotate(25deg) scale(1.1);
+}
+.badge {
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% { transform: scale(1.08); }
+}
+/* ===== LOGO YONIDAGI AYLANUVCHI IKONKALAR ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--tx);
+  animation: none;
+}
+.lt {
+  background: linear-gradient(90deg, #2a8cff, #b14bff, #e8a317, #2a8cff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: flow 6s linear infinite;
+}
+.mini {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+.morb {
+  position: absolute;
+  inset: 0;
+  animation: spin 8s linear infinite;
+}
+.mo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a)) translateX(17px);
+}
+.moi {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  animation: counter 8s linear infinite;
+}
+.moi svg {
+  width: 20px;
+  height: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 .badge {
   font-style: normal;
   font-size: 11px;
@@ -302,9 +754,26 @@ svg {
 </style>
 </head>
 <body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div id="intro">
+  <div class="stage">
+    <div class="ring"></div>
+    <div class="orbit" id="orbit"></div>
+    <div class="core">Premium<br>&amp;Gift</div>
+  </div>
+  <div class="bar"><i></i></div>
+</div>
+<div id="gate">
+  <div class="gt">Til tanlang · Выберите язык · Choose language</div>
+  <div class="gb">
+    <button data-l="uz"><span>🇺🇿</span>O’zbekcha</button>
+    <button data-l="ru"><span>🇷🇺</span>Русский</button>
+    <button data-l="en"><span>🇬🇧</span>English</button>
+  </div>
+</div>
 <div class="w">
   <div class="top">
-    <a class="logo" href="#home">🎮 Digital Shop</a>
+    <a class="logo" href="#home"><span class="mini"><span class="morb" id="mini"></span></span><span class="lt">Premium&amp;Gift</span></a>
     <div class="tools">
       <div class="langs" id="langs">
         <button data-l="uz">UZ</button>
@@ -552,7 +1021,7 @@ function check(type, raw) {
 
 // ====== SAHIFALAR ======
 function home() {
-  var h = "<h1>Digital Shop</h1><p>" + tr("sub") + '</p><div class="grid">';
+  var h = "<h1>Premium&amp;Gift</h1><p>" + tr("sub") + '</p><div class="grid">';
   Object.keys(D).forEach(function (k) {
     var d = D[k];
     h += '<a class="tile" href="#' + k + '"><div class="ic">' + (d.icon ? ICONS[d.icon] : d.e) +
@@ -709,6 +1178,50 @@ window.addEventListener("hashchange", route);
 load();
 applyTheme();
 route();
+
+// ====== KIRISH: animatsiya (3 soniya) va til tanlash ======
+(function () {
+  var intro = document.getElementById("intro");
+  var gate = document.getElementById("gate");
+  var orbit = document.getElementById("orbit");
+  var items = ["⭐", ICONS.uc, ICONS.robux, "🎁", "💎"];
+  items.forEach(function (h, i) {
+    var o = document.createElement("div");
+    o.className = "o";
+    o.style.setProperty("--a", (i * 72) + "deg");
+    o.innerHTML = '<div class="oi">' + h + "</div>";
+    orbit.appendChild(o);
+  });
+  var mini = document.getElementById("mini");
+  [ICONS.uc, "💎", ICONS.robux, "🎁"].forEach(function (h, i) {
+    var m = document.createElement("span");
+    m.className = "mo";
+    m.style.setProperty("--a", (i * 90) + "deg");
+    m.innerHTML = '<span class="moi">' + h + "</span>";
+    mini.appendChild(m);
+  });
+  document.body.classList.add("lock");
+  setTimeout(function () {
+    intro.classList.add("out");
+    gate.classList.add("show");
+  }, 3000);
+  setTimeout(function () {
+    intro.style.display = "none";
+  }, 3700);
+  gate.onclick = function (ev) {
+    var b = ev.target.closest("button");
+    if (!b) return;
+    S.lang = b.dataset.l;
+    save();
+    render(false);
+    gate.classList.remove("show");
+    gate.classList.add("out");
+    document.body.classList.remove("lock");
+    setTimeout(function () {
+      gate.style.display = "none";
+    }, 700);
+  };
+})();
 </script>
 </body>
 </html>
