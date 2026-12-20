@@ -1131,9 +1131,12 @@ var T = {
     pop: "Ommabop",
     sup: "Yordam",
     tg: "Telegram", games: "O’yinlar", standoff: "Standoff 2 Gold",
-    tgsub: "Gift, Stars va Premium", gamesub: "Robux, UC va Standoff 2 Gold",
+    tgsub: "Gift, Stars va Premium", gamesub: "Robux, UC, Standoff 2 Gold va Brawl Stars Gems",
     fSo: "Standoff 2 ID", hintSo: "ID faqat raqam, 7–12 ta.",
     starsq: "Telegram Stars nima qilib beradi?",
+    standoffq: "Standoff 2 Gold nima qilib beradi?",
+    brawl: "Brawl Stars Gems", fBs: "Brawl Stars ID (Player Tag)", best: "Eng chegirmali",
+    hintBs: "Masalan #2PP8Q0V. Faqat shu belgilar: 0, 2, 8, 9, P, Y, L, Q, G, R, J, C, U, V.",
     supn: "Muammo bo’lsa, support bilan bog’laning:"
   },
   ru: {
@@ -1163,9 +1166,12 @@ var T = {
     pop: "Популярный",
     sup: "Поддержка",
     tg: "Telegram", games: "Игры", standoff: "Standoff 2 Gold",
-    tgsub: "Подарки, Stars и Premium", gamesub: "Robux, UC и Standoff 2 Gold",
+    tgsub: "Подарки, Stars и Premium", gamesub: "Robux, UC, Standoff 2 Gold и Brawl Stars Gems",
     fSo: "ID Standoff 2", hintSo: "ID только цифры, 7–12 штук.",
     starsq: "Что дают Telegram Stars?",
+    standoffq: "Что даёт Standoff 2 Gold?",
+    brawl: "Brawl Stars Gems", fBs: "ID Brawl Stars (Player Tag)", best: "Лучшая скидка",
+    hintBs: "Например #2PP8Q0V. Допустимы только: 0, 2, 8, 9, P, Y, L, Q, G, R, J, C, U, V.",
     supn: "Если возникла проблема, свяжитесь с поддержкой:"
   },
   en: {
@@ -1195,9 +1201,12 @@ var T = {
     pop: "Popular",
     sup: "Support",
     tg: "Telegram", games: "Games", standoff: "Standoff 2 Gold",
-    tgsub: "Gifts, Stars and Premium", gamesub: "Robux, UC and Standoff 2 Gold",
+    tgsub: "Gifts, Stars and Premium", gamesub: "Robux, UC, Standoff 2 Gold and Brawl Stars Gems",
     fSo: "Standoff 2 ID", hintSo: "ID must be digits only, 7–12 long.",
     starsq: "What do Telegram Stars do?",
+    standoffq: "What does Standoff 2 Gold do?",
+    brawl: "Brawl Stars Gems", fBs: "Brawl Stars ID (Player Tag)", best: "Best discount",
+    hintBs: "Example #2PP8Q0V. Only these characters: 0, 2, 8, 9, P, Y, L, Q, G, R, J, C, U, V.",
     supn: "If there’s a problem, contact support:"
   }
 };
@@ -1272,6 +1281,17 @@ var INFO = {
     en: ["Gold is Standoff 2’s main currency for skins, cases and the Battle Pass.",
          "Find your ID in your in-game profile. A wrong ID may send Gold to another account.",
          "Gold is delivered to your account after payment."]
+  },
+  brawl: {
+    uz: ["Gems — Brawl Stars’dagi premium valyuta: skinlar, Brawl Pass va maxsus takliflar uchun.",
+         "Buyurtma uchun o’yin ID’si (Player Tag) kerak. U profilingizda # belgisi bilan ko’rinadi.",
+         "ID xato bo’lsa, Gems boshqa akkauntga ketishi mumkin. Gems to’lovdan so’ng tushiriladi."],
+    ru: ["Gems — премиум-валюта Brawl Stars: скины, Brawl Pass и спецпредложения.",
+         "Для заказа нужен игровой ID (Player Tag). Он виден в профиле со знаком #.",
+         "При ошибке в ID Gems могут уйти на чужой аккаунт. Gems зачисляются после оплаты."],
+    en: ["Gems are Brawl Stars’ premium currency for skins, the Brawl Pass and special offers.",
+         "Your in-game ID (Player Tag) is required. It shows in your profile with a # sign.",
+         "A wrong ID may send Gems to another account. Gems are delivered after payment."]
   }
 };
 
@@ -1307,6 +1327,10 @@ var D = {
   standoff: {
     e: "🔫", f: "fSo", ph: "12345678", unit: "Gold", v: "so", icon: "gold",
     items: [[100, 30000], [500, 110000], [1000, 170000], [3000, 385000]]
+  },
+  brawl: {
+    e: "💚", f: "fBs", ph: "#2PP8Q0V", unit: "Gems", v: "bs", icon: "gem",
+    items: [[30, 35500], [80, 85462], [170, 180638], [360, 330736], [950, 800999]]
   }
 };
 
@@ -1314,7 +1338,7 @@ var D = {
 var MENU = {
   home: ["tg", "games"],
   tg: ["stars", "premium", "gifts"],
-  games: ["robux", "pubg", "standoff"]
+  games: ["robux", "pubg", "standoff", "brawl"]
 };
 var CAT = {
   tg: { e: "✈️", icon: "tg", s: "tgsub" },
@@ -1322,7 +1346,7 @@ var CAT = {
 };
 var PARENT = {
   stars: "tg", premium: "tg", gifts: "tg",
-  robux: "games", pubg: "games", standoff: "games",
+  robux: "games", pubg: "games", standoff: "games", brawl: "games",
   tg: "home", games: "home"
 };
 
@@ -1336,9 +1360,12 @@ ICONS.gold = '<svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy
 
 ICONS.tg = '<svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path fill="#2AABEE" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>';
 
+ICONS.gem = '<svg width="34" height="34" viewBox="0 0 40 40"><polygon points="20,4 33,14 28,34 12,34 7,14" fill="#2fe27a" stroke="#0a7a3a" stroke-width="2" stroke-linejoin="round"/><polygon points="20,4 27,14 20,34 13,14" fill="#b6ffd1" opacity=".55"/><path d="M7 14h26" stroke="#0a7a3a" stroke-width="1.5"/></svg>';
+
 // ====== HOLAT ======
 var S = { lang: "uz", theme: "", sel: -1, val: "", key: "home" };
-var starsShown = false;
+var SEEN = {};
+var AUTO = { stars: 1, standoff: 1 };
 
 function load() {
   try {
@@ -1374,7 +1401,7 @@ function esc(s) {
 function openInfo(k) {
   var d = D[k];
   var h = '<button class="x" id="mx" aria-label="close">✕</button>';
-  h += '<div class="mh"><div class="mi">' + (d.icon ? ICONS[d.icon] : d.e) + "</div><h3>" + (k === "stars" ? tr("starsq") : title(k)) + '</h3></div><ul class="info">';
+  h += '<div class="mh"><div class="mi">' + (d.icon ? ICONS[d.icon] : d.e) + "</div><h3>" + (k === "stars" ? tr("starsq") : k === "standoff" ? tr("standoffq") : title(k)) + '</h3></div><ul class="info">';
   INFO[k][S.lang].forEach(function (x) {
     h += "<li>" + x + "</li>";
   });
@@ -1387,6 +1414,16 @@ function openInfo(k) {
   m.onclick = function (ev) {
     if (ev.target === m) closeInfo();
   };
+}
+function maybeAutoInfo() {
+  var k = S.key;
+  var gate = document.getElementById("gate");
+  if (!AUTO[k] || SEEN[k]) return;
+  if (gate && !gate.classList.contains("out")) return;
+  SEEN[k] = true;
+  setTimeout(function () {
+    if (S.key === k) openInfo(k);
+  }, 400);
 }
 function closeInfo() {
   var m = document.getElementById("modal");
@@ -1421,6 +1458,10 @@ function check(type, raw) {
   if (type === "rb") {
     return { ok: /^[A-Za-z0-9_]{3,20}$/.test(v) && !/^_|_$/.test(v), hint: tr("hintRb") };
   }
+  if (type === "bs") {
+    var t = v.replace(/^#/, "").toUpperCase();
+    return { ok: /^[0289PYLQGRJCUV]{5,12}$/.test(t), hint: tr("hintBs") };
+  }
   if (type === "so") {
     return { ok: /^\d{7,12}$/.test(v), hint: tr("hintSo") };
   }
@@ -1454,7 +1495,9 @@ function optHtml(k, it, i) {
            fmt(it[2]) + '</small></span><span class="p">' + fmt(it[1]) + "</span></button>";
   }
   var sub = it[2] ? "<small>+" + it[2] + " " + tr("bonus") + "</small>" : "";
-  var badge = (k === "stars" && it[0] === 250) ? ' <em class="badge">' + tr("pop") + "</em>" : "";
+  var badge = "";
+  if (k === "stars" && it[0] === 250) badge = ' <em class="badge">' + tr("pop") + "</em>";
+  if (k === "brawl" && it[0] === 170) badge = ' <em class="badge">' + tr("best") + "</em>";
   return '<button class="opt' + on + '" data-i="' + i + '"><span>' + (d.icon ? ICONS[d.icon] : "⭐") +
          '</span><span class="n">' + it[0] + " " + d.unit + badge + sub + '</span><span class="p">' +
          fmt(it[1]) + "</span></button>";
@@ -1524,12 +1567,7 @@ function bind() {
   document.getElementById("ibtn").onclick = function () {
     openInfo(k);
   };
-  if (k === "stars" && !starsShown && !document.body.classList.contains("lock")) {
-    starsShown = true;
-    setTimeout(function () {
-      openInfo("stars");
-    }, 350);
-  }
+  maybeAutoInfo();
   opts.onclick = function (ev) {
     var t = ev.target.closest(".opt");
     if (!t) return;
@@ -1551,6 +1589,7 @@ function bind() {
                k === "premium" ? it[0] + " " + tr("month") : it[0] + " " + d.unit;
     var v = f.value.trim();
     if (d.v === "user" && v.charAt(0) !== "@") v = "@" + v;
+    if (d.v === "bs") v = "#" + v.replace(/^#/, "").toUpperCase();
     var m = tr("msg") + ":\n" + title(k) + ": " + name + "\n" +
             tr("price") + ": " + fmt(it[1]) + "\n" + tr(d.f) + ": " + v;
     var to = PARENT[k] === "games" ? TG_GAMES : TG;
@@ -1663,6 +1702,7 @@ route();
     setTimeout(function () {
       gate.style.display = "none";
     }, 700);
+    maybeAutoInfo();
   };
 })();
 </script>
