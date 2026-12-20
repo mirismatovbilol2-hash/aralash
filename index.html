@@ -1021,6 +1021,149 @@ input {
   margin: 0;
   font-size: 22px;
 }
+/* ===== YANGI YIL O'YINI VA CHEGIRMA ===== */
+.badge.sale {
+  background: #e5484d;
+  color: #fff;
+}
+.opt .p s {
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 400;
+  margin-right: 6px;
+}
+.nybar {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 24px;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(120deg, #d90429, #7b2cff 60%, #2a8cff);
+  box-shadow: 0 14px 36px rgba(217, 4, 41, .28);
+  transition: transform .2s;
+}
+.nybar:hover {
+  transform: translateY(-3px);
+}
+.nybar::after {
+  content: "❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄";
+  position: absolute;
+  top: -40px;
+  left: 0;
+  right: 0;
+  font-size: 18px;
+  letter-spacing: 30px;
+  opacity: .4;
+  pointer-events: none;
+  animation: snow 5s linear infinite;
+}
+@keyframes snow {
+  to { transform: translateY(140px); }
+}
+.nybar > div:first-child {
+  flex: 1;
+  min-width: 210px;
+  position: relative;
+  z-index: 1;
+}
+.nybar b {
+  display: block;
+  font-size: 20px;
+}
+.nybar span {
+  font-size: 14px;
+  opacity: .92;
+}
+.nybar .clock {
+  position: relative;
+  z-index: 1;
+}
+.cd {
+  display: flex;
+  gap: 8px;
+}
+.cd div {
+  min-width: 58px;
+  text-align: center;
+  padding: 8px 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .18);
+}
+.cd b {
+  display: block;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.cd small {
+  font-size: 11px;
+  opacity: .85;
+}
+.nybox .cd div {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  min-width: 70px;
+}
+.nybox .cd b {
+  font-size: 36px;
+}
+.lbl {
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--mut);
+}
+.cdend {
+  font-weight: 800;
+  font-size: 20px;
+}
+.plist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.pr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px dashed var(--line);
+  color: var(--mut);
+}
+.pr.on {
+  border-style: solid;
+  border-color: var(--acc);
+  color: var(--tx);
+}
+.pr .num {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+}
+.pr .avc {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+}
+.go {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
 /* ===== SUPPORT TUGMASI ===== */
 .sup {
   position: fixed;
@@ -1136,6 +1279,14 @@ var T = {
     starsq: "Telegram Stars nima qilib beradi?",
     standoffq: "Standoff 2 Gold nima qilib beradi?",
     brawl: "Brawl Stars Gems", fBs: "Brawl Stars ID (Player Tag)", best: "Eng chegirmali",
+    ny: "Yangi yil o’yini", nyb: "{min} dan ortiq xarid qiling va ro’yxatga kiring!",
+    nyr1: "{min} dan ko’p narsa sotib olsangiz, ishtirokchilar ro’yxatiga kirasiz.",
+    nyr2: "Ro’yxatga faqat 10 kishi sig’adi.",
+    nyr3: "Ro’yxatni faqat do’kon admini to’ldiradi, boshqa hech kim qo’sha olmaydi.",
+    nyr4: "O’yin 31-dekabrda tugaydi.",
+    nyd: "kun", nyh: "soat", nym: "daqiqa", nys: "soniya",
+    nyl: "Ishtirokchilar", nyempty: "Bo’sh", nyend: "O’yin tugadi", nybtn: "Xarid qilish",
+    nyleft: "O’yin tugashiga qolgan vaqt", sale: "Chegirma",
     hintBs: "Masalan #2PP8Q0V. Faqat shu belgilar: 0, 2, 8, 9, P, Y, L, Q, G, R, J, C, U, V.",
     supn: "Muammo bo’lsa, support bilan bog’laning:"
   },
@@ -1171,6 +1322,14 @@ var T = {
     starsq: "Что дают Telegram Stars?",
     standoffq: "Что даёт Standoff 2 Gold?",
     brawl: "Brawl Stars Gems", fBs: "ID Brawl Stars (Player Tag)", best: "Лучшая скидка",
+    ny: "Новогодняя игра", nyb: "Купите более чем на {min} и попадите в список!",
+    nyr1: "Купите товар дороже {min} — и вы попадёте в список участников.",
+    nyr2: "В списке только 10 мест.",
+    nyr3: "Список заполняет только администратор магазина, добавить себя нельзя.",
+    nyr4: "Игра закончится 31 декабря.",
+    nyd: "дн.", nyh: "ч.", nym: "мин.", nys: "сек.",
+    nyl: "Участники", nyempty: "Свободно", nyend: "Игра завершена", nybtn: "Перейти к покупкам",
+    nyleft: "До конца игры осталось", sale: "Скидка",
     hintBs: "Например #2PP8Q0V. Допустимы только: 0, 2, 8, 9, P, Y, L, Q, G, R, J, C, U, V.",
     supn: "Если возникла проблема, свяжитесь с поддержкой:"
   },
@@ -1206,6 +1365,14 @@ var T = {
     starsq: "What do Telegram Stars do?",
     standoffq: "What does Standoff 2 Gold do?",
     brawl: "Brawl Stars Gems", fBs: "Brawl Stars ID (Player Tag)", best: "Best discount",
+    ny: "New Year game", nyb: "Spend over {min} and join the list!",
+    nyr1: "Buy something worth more than {min} and you join the participants list.",
+    nyr2: "Only 10 spots are available.",
+    nyr3: "Only the shop admin fills the list; nobody can add themselves.",
+    nyr4: "The game ends on December 31.",
+    nyd: "days", nyh: "hours", nym: "min", nys: "sec",
+    nyl: "Participants", nyempty: "Open", nyend: "The game has ended", nybtn: "Start shopping",
+    nyleft: "Time left until the game ends", sale: "Sale",
     hintBs: "Example #2PP8Q0V. Only these characters: 0, 2, 8, 9, P, Y, L, Q, G, R, J, C, U, V.",
     supn: "If there’s a problem, contact support:"
   }
@@ -1326,7 +1493,7 @@ var D = {
   },
   standoff: {
     e: "🔫", f: "fSo", ph: "12345678", unit: "Gold", v: "so", icon: "gold",
-    items: [[100, 30000], [500, 110000], [1000, 170000], [3000, 385000]]
+    items: [[50, 11668], [100, 18737], [500, 73897], [1000, 148947], [3000, 385000]]
   },
   brawl: {
     e: "💚", f: "fBs", ph: "#2PP8Q0V", unit: "Gems", v: "bs", icon: "gem",
@@ -1342,12 +1509,15 @@ var MENU = {
 };
 var CAT = {
   tg: { e: "✈️", icon: "tg", s: "tgsub" },
-  games: { e: "🎮", s: "gamesub" }
+  games: { e: "🎮", s: "gamesub" },
+  ny: { e: "🎄", s: "nyb" }
 };
+var SALE = { standoff: [50, 100, 500, 1000] };
+var OLD = { standoff: { 100: 30000, 500: 110000, 1000: 170000 } };
 var PARENT = {
   stars: "tg", premium: "tg", gifts: "tg",
   robux: "games", pubg: "games", standoff: "games", brawl: "games",
-  tg: "home", games: "home"
+  tg: "home", games: "home", ny: "home"
 };
 
 // ====== IKONKALAR ======
@@ -1436,6 +1606,58 @@ document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") closeInfo();
 });
 
+// ====== YANGI YIL O'YINI ======
+// Ishtirokchilar ro'yxati: faqat admin to'ldiradi. Masalan: ["@ali", "@vali"]. Maksimum 10 ta.
+var NY_LIST = [];
+var NY_MAX = 10;
+var NY_MIN = 50000;
+var NY_END = new Date("2026-12-31T23:59:59+05:00").getTime();
+
+function two(n) {
+  return n < 10 ? "0" + n : String(n);
+}
+function clockHtml() {
+  var ms = NY_END - Date.now();
+  if (ms <= 0) return '<div class="cdend">' + tr("nyend") + "</div>";
+  var s = Math.floor(ms / 1000);
+  var parts = [[Math.floor(s / 86400), "nyd"], [Math.floor(s % 86400 / 3600), "nyh"],
+               [Math.floor(s % 3600 / 60), "nym"], [s % 60, "nys"]];
+  return '<div class="cd">' + parts.map(function (p) {
+    return "<div><b>" + two(p[0]) + "</b><small>" + tr(p[1]) + "</small></div>";
+  }).join("") + "</div>";
+}
+function nyBar() {
+  return '<a class="nybar" href="#ny"><div><b>🎄 ' + tr("ny") + "</b><span>" +
+         tr("nyb").replace("{min}", fmt(NY_MIN)) + '</span></div><div class="clock">' + clockHtml() + "</div></a>";
+}
+function nyPage() {
+  var h = '<a class="back" href="#home">' + tr("back") + "</a>";
+  h += "<h1>🎄 " + tr("ny") + "</h1>";
+  h += '<div class="box nybox"><div class="lbl">' + tr("nyleft") + '</div><div class="clock">' + clockHtml() + "</div></div>";
+  h += '<ul class="info" style="margin-top:18px"><li>' + tr("nyr1").replace("{min}", fmt(NY_MIN)) + "</li><li>" +
+       tr("nyr2") + "</li><li>" + tr("nyr3") + "</li><li>" + tr("nyr4") + "</li></ul>";
+  var list = NY_LIST.slice(0, NY_MAX);
+  h += "<h2>" + tr("nyl") + " " + list.length + "/" + NY_MAX + '</h2><div class="plist">';
+  for (var i = 0; i < NY_MAX; i++) {
+    var nm = list[i];
+    h += '<div class="pr' + (nm ? " on" : "") + '"><span class="num">' + (i + 1) + "</span>";
+    if (nm) {
+      h += '<span class="avc" style="background:' + grad(nm) + '">' + esc(nm.replace(/^@/, "").charAt(0).toUpperCase()) +
+           "</span><b>" + esc(nm) + "</b>";
+    } else {
+      h += "<em>" + tr("nyempty") + "</em>";
+    }
+    h += "</div>";
+  }
+  h += '</div><a class="buy go" href="#home">' + tr("nybtn") + "</a>";
+  return h;
+}
+setInterval(function () {
+  [].forEach.call(document.querySelectorAll(".clock"), function (el) {
+    el.innerHTML = clockHtml();
+  });
+}, 1000);
+
 function grad(s) {
   var h = 0;
   for (var i = 0; i < s.length; i++) {
@@ -1479,7 +1701,9 @@ function home() {
     h += '<a class="tile big" href="#' + k + '"><div class="ic">' + (d.icon ? ICONS[d.icon] : d.e) +
          "</div><b>" + title(k) + "</b><span>" + sub + "</span></a>";
   });
-  return h + "</div>";
+  h += "</div>";
+  if (top) h += nyBar();
+  return h;
 }
 
 function optHtml(k, it, i) {
@@ -1498,8 +1722,11 @@ function optHtml(k, it, i) {
   var badge = "";
   if (k === "stars" && it[0] === 250) badge = ' <em class="badge">' + tr("pop") + "</em>";
   if (k === "brawl" && it[0] === 170) badge = ' <em class="badge">' + tr("best") + "</em>";
+  var sale = SALE[k] && SALE[k].indexOf(it[0]) >= 0;
+  if (sale) badge = ' <em class="badge sale">' + tr("sale") + "</em>";
+  var old = sale && OLD[k] && OLD[k][it[0]] ? "<s>" + fmt(OLD[k][it[0]]) + "</s>" : "";
   return '<button class="opt' + on + '" data-i="' + i + '"><span>' + (d.icon ? ICONS[d.icon] : "⭐") +
-         '</span><span class="n">' + it[0] + " " + d.unit + badge + sub + '</span><span class="p">' +
+         '</span><span class="n">' + it[0] + " " + d.unit + badge + sub + '</span><span class="p">' + old +
          fmt(it[1]) + "</span></button>";
 }
 
@@ -1605,7 +1832,9 @@ function render(reset) {
     S.sel = -1;
     S.val = "";
   }
-  if (D[S.key]) {
+  if (S.key === "ny") {
+    app.innerHTML = nyPage();
+  } else if (D[S.key]) {
     app.innerHTML = page(S.key);
     bind();
   } else {
