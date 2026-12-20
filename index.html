@@ -1376,6 +1376,7 @@ svg {
 // ====== SOZLAMALAR ======
 var TG = "mmbilol20";
 var TG_GAMES = "masteruz1313";
+var MAIL_BRAWL = "lanigamil@gmail.com"; // Brawl Pass va Gems buyurtmalari shu emailga ketadi
 
 // ====== TARJIMALAR ======
 var T = {
@@ -1408,7 +1409,7 @@ var T = {
     tg: "Telegram", games: "O’yinlar",
     tgsub: "Gift, Stars va Premium", gamesub: "Robux, UC va Brawl Stars Gems",
     starsq: "Telegram Stars nima qilib beradi?",
-    brawl: "Brawl Stars Gems", fBs: "Brawl Stars ID (Player Tag)", best: "Eng chegirmali",
+    brawl: "Brawl Stars Gems", fBs: "Brawl Stars bilan bog’langan Gmail", best: "Eng chegirmali", buyMail: "Email orqali sotib olish",
     ny: "Yangi yil o’yini", nyb: "{min} dan ortiq xarid qiling va ro’yxatga kiring!",
     nyr1: "{min} dan ko’p narsa sotib olsangiz, ishtirokchilar ro’yxatiga kirasiz.",
     nyr2: "Ro’yxatga faqat 10 kishi sig’adi.",
@@ -1419,7 +1420,7 @@ var T = {
     nyleft: "O’yin tugashiga qolgan vaqt", sale: "Chegirma",
     news: "Yangiliklar",
     newsd: "Do’kon yangiliklari kanaliga qo’shiling",
-    hintBs: "Masalan #2PP8Q0V. Faqat shu belgilar: 0, 2, 8, 9, P, Y, L, Q, G, R, J, C, U, V.",
+    hintBs: "Gmail manzilini to’liq yozing. Masalan: ism@gmail.com",
     supn: "Muammo bo’lsa, support bilan bog’laning:"
   },
   ru: {
@@ -1451,7 +1452,7 @@ var T = {
     tg: "Telegram", games: "Игры",
     tgsub: "Подарки, Stars и Premium", gamesub: "Robux, UC и Brawl Stars Gems",
     starsq: "Что дают Telegram Stars?",
-    brawl: "Brawl Stars Gems", fBs: "ID Brawl Stars (Player Tag)", best: "Лучшая скидка",
+    brawl: "Brawl Stars Gems", fBs: "Gmail, привязанный к Brawl Stars", best: "Лучшая скидка", buyMail: "Купить через Email",
     ny: "Новогодняя игра", nyb: "Купите более чем на {min} и попадите в список!",
     nyr1: "Купите товар дороже {min} — и вы попадёте в список участников.",
     nyr2: "В списке только 10 мест.",
@@ -1462,7 +1463,7 @@ var T = {
     nyleft: "До конца игры осталось", sale: "Скидка",
     news: "Новости",
     newsd: "Присоединяйтесь к нашему каналу новостей",
-    hintBs: "Например #2PP8Q0V. Допустимы только: 0, 2, 8, 9, P, Y, L, Q, G, R, J, C, U, V.",
+    hintBs: "Введите Gmail полностью. Например: name@gmail.com",
     supn: "Если возникла проблема, свяжитесь с поддержкой:"
   },
   en: {
@@ -1494,7 +1495,7 @@ var T = {
     tg: "Telegram", games: "Games",
     tgsub: "Gifts, Stars and Premium", gamesub: "Robux, UC and Brawl Stars Gems",
     starsq: "What do Telegram Stars do?",
-    brawl: "Brawl Stars Gems", fBs: "Brawl Stars ID (Player Tag)", best: "Best discount",
+    brawl: "Brawl Stars Gems", fBs: "Gmail linked to Brawl Stars", best: "Best discount", buyMail: "Buy via Email",
     ny: "New Year game", nyb: "Spend over {min} and join the list!",
     nyr1: "Buy something worth more than {min} and you join the participants list.",
     nyr2: "Only 10 spots are available.",
@@ -1505,7 +1506,7 @@ var T = {
     nyleft: "Time left until the game ends", sale: "Sale",
     news: "News",
     newsd: "Join our news channel",
-    hintBs: "Example #2PP8Q0V. Only these characters: 0, 2, 8, 9, P, Y, L, Q, G, R, J, C, U, V.",
+    hintBs: "Enter the full Gmail address. Example: name@gmail.com",
     supn: "If there’s a problem, contact support:"
   }
 };
@@ -1572,14 +1573,14 @@ var INFO = {
   },
   brawl: {
     uz: ["Gems — Brawl Stars’dagi premium valyuta: skinlar, Brawl Pass va maxsus takliflar uchun.",
-         "Buyurtma uchun o’yin ID’si (Player Tag) kerak. U profilingizda # belgisi bilan ko’rinadi.",
-         "ID xato bo’lsa, Gems boshqa akkauntga ketishi mumkin. Gems to’lovdan so’ng tushiriladi."],
+         "Buyurtma uchun Brawl Stars akkauntingizga bog’langan Gmail kerak.",
+         "Gmail xato bo’lsa, Gems boshqa akkauntga ketishi mumkin. Gems to’lovdan so’ng tushiriladi."],
     ru: ["Gems — премиум-валюта Brawl Stars: скины, Brawl Pass и спецпредложения.",
-         "Для заказа нужен игровой ID (Player Tag). Он виден в профиле со знаком #.",
-         "При ошибке в ID Gems могут уйти на чужой аккаунт. Gems зачисляются после оплаты."],
+         "Для заказа нужен Gmail, привязанный к вашему аккаунту Brawl Stars.",
+         "При ошибке в Gmail Gems могут уйти на чужой аккаунт. Gems зачисляются после оплаты."],
     en: ["Gems are Brawl Stars’ premium currency for skins, the Brawl Pass and special offers.",
-         "Your in-game ID (Player Tag) is required. It shows in your profile with a # sign.",
-         "A wrong ID may send Gems to another account. Gems are delivered after payment."]
+         "The Gmail linked to your Brawl Stars account is required.",
+         "A wrong Gmail may send Gems to another account. Gems are delivered after payment."]
   }
 };
 
@@ -1613,7 +1614,7 @@ var D = {
     items: [[30, 10745], [60, 14254], ["300 + 25", 65674, 25]]
   },
   brawl: {
-    e: "💚", f: "fBs", ph: "#2PP8Q0V", unit: "Gems", v: "bs", icon: "gem",
+    e: "💚", f: "fBs", ph: "name@gmail.com", unit: "Gems", v: "mail", icon: "gem",
     items: [[30, 35500], [80, 85462], [170, 180638], [360, 330736], [950, 800999],
             ["Brawl Pass", 75000, 0, "pass"], ["Brawl Pass Plus", 120000, 0, "pass"], ["Pro Pass", 185000, 0, "pass"]]
   }
@@ -1795,6 +1796,10 @@ function grad(s) {
 function title(k) {
   return tr(k);
 }
+function contactFor(k) {
+  if (k === "games" || PARENT[k] === "games") return TG_GAMES;
+  return TG;
+}
 
 // ====== TEKSHIRUV (to'g'ri / noto'g'ri) ======
 function check(type, raw) {
@@ -1807,9 +1812,8 @@ function check(type, raw) {
   if (type === "rb") {
     return { ok: /^[A-Za-z0-9_]{3,20}$/.test(v) && !/^_|_$/.test(v), hint: tr("hintRb") };
   }
-  if (type === "bs") {
-    var t = v.replace(/^#/, "").toUpperCase();
-    return { ok: /^[0289PYLQGRJCUV]{5,12}$/.test(t), hint: tr("hintBs") };
+  if (type === "mail") {
+    return { ok: /^[A-Za-z0-9._%+-]{3,64}@gmail\.com$/i.test(v), hint: tr("hintBs") };
   }
   return { ok: /^\d{8,12}$/.test(v), hint: tr("hintId") };
 }
@@ -1865,10 +1869,10 @@ function page(k) {
   h += "</div>";
   h += '<div class="box"><label for="f">' + tr(d.f) + "</label>";
   h += '<input id="f" autocomplete="off" spellcheck="false" placeholder="' + (k === "pubg" ? tr("phId") : d.ph) + '"' +
-       (d.v === "id" ? ' inputmode="numeric"' : "") + ' value="' + esc(S.val) + '">';
+       (d.v === "id" ? ' inputmode="numeric"' : d.v === "mail" ? ' inputmode="email" autocapitalize="off"' : "") + ' value="' + esc(S.val) + '">';
   h += (d.v === "user" ? '<div class="av" id="av"></div>' : "") + '<div class="st" id="st"></div>';
   h += '<div class="sum" id="sum"></div>';
-  h += '<button class="buy" id="buy" disabled>' + tr("buy") + "</button></div>";
+  h += '<button class="buy" id="buy" disabled>' + (k === "brawl" ? tr("buyMail") : tr("buy")) + "</button></div>";
   h += '<button class="ibtn" id="ibtn"><span>ℹ️ ' + tr("info") + '</span><i>›</i></button>';
   return h;
 }
@@ -1940,10 +1944,15 @@ function bind() {
                k === "premium" ? it[0] + " " + tr("month") : it[3] === "pass" ? it[0] : it[0] + " " + d.unit;
     var v = f.value.trim();
     if (d.v === "user" && v.charAt(0) !== "@") v = "@" + v;
-    if (d.v === "bs") v = "#" + v.replace(/^#/, "").toUpperCase();
+    if (d.v === "mail") v = v.toLowerCase();
     var m = tr("msg") + ":\n" + title(k) + ": " + name + "\n" +
             tr("price") + ": " + fmt(it[1]) + "\n" + tr(d.f) + ": " + v;
-    var to = PARENT[k] === "games" ? TG_GAMES : TG;
+    if (k === "brawl") {
+      window.location.href = "mailto:" + MAIL_BRAWL + "?subject=" + encodeURIComponent("Brawl Stars: " + name) +
+                             "&body=" + encodeURIComponent(m);
+      return;
+    }
+    var to = contactFor(k);
     window.open("https://t.me/" + to + "?text=" + encodeURIComponent(m), "_blank");
   };
   refresh();
@@ -1964,7 +1973,7 @@ function render(reset) {
   } else {
     app.innerHTML = home();
   }
-  document.getElementById("foot").innerHTML = tr("foot").replace("@" + TG, "@" + ((S.key === "games" || PARENT[S.key] === "games") ? TG_GAMES : TG)) + "<br>" + tr("supn") +
+  document.getElementById("foot").innerHTML = tr("foot").replace("@" + TG, S.key === "brawl" ? MAIL_BRAWL : "@" + contactFor(S.key)) + "<br>" + tr("supn") +
     ' <a href="https://t.me/masteruz1313" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:700;text-decoration:none">@masteruz1313</a>' +
     '<br>📰 ' + tr("news") + ': <a href="https://t.me/htppsstars" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:700;text-decoration:none">@htppsstars</a>';
   document.getElementById("supt").textContent = tr("sup");
