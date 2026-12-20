@@ -1232,6 +1232,69 @@ body::after {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+/* ===== YANGILIKLAR KANALI ===== */
+.top,
+.tools {
+  flex-wrap: wrap;
+}
+.newsbtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--tx);
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  transition: transform .2s, background .2s, color .2s;
+}
+.newsbtn:hover {
+  transform: translateY(-2px);
+  background: #229ed9;
+  border-color: #229ed9;
+  color: #fff;
+}
+/* ===== YANGILIKLAR BANNERI ===== */
+.newsbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 16px 20px;
+  border-radius: 22px;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(120deg, #229ed9, #2a8cff 60%, #7b4bff);
+  box-shadow: 0 12px 30px rgba(34, 158, 217, .28);
+  transition: transform .2s;
+}
+.newsbar:hover {
+  transform: translateY(-3px);
+}
+.newsbar .ni {
+  font-size: 30px;
+}
+.newsbar div {
+  flex: 1;
+}
+.newsbar b {
+  display: block;
+  font-size: 19px;
+}
+.newsbar div span {
+  font-size: 14px;
+  opacity: .92;
+}
+.newsbar em {
+  font-style: normal;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .2);
+}
 /* ===== SUPPORT TUGMASI ===== */
 .sup {
   position: fixed;
@@ -1296,6 +1359,7 @@ svg {
   <div class="top">
     <a class="logo" href="#home"><span class="mini"><span class="morb" id="mini"></span></span><span class="lt">Premium&amp;Gift</span></a>
     <div class="tools">
+      <a class="newsbtn" href="https://t.me/htppsstars" target="_blank" rel="noopener">📰 <span id="newst"></span></a>
       <div class="langs" id="langs">
         <button data-l="uz">UZ</button>
         <button data-l="ru">RU</button>
@@ -1355,6 +1419,8 @@ var T = {
     nyd: "kun", nyh: "soat", nym: "daqiqa", nys: "soniya",
     nyl: "Ishtirokchilar", nyempty: "Bo’sh", nyend: "O’yin tugadi", nybtn: "Xarid qilish",
     nyleft: "O’yin tugashiga qolgan vaqt", sale: "Chegirma",
+    news: "Yangiliklar",
+    newsd: "Do’kon yangiliklari kanaliga qo’shiling",
     hintBs: "Masalan #2PP8Q0V. Faqat shu belgilar: 0, 2, 8, 9, P, Y, L, Q, G, R, J, C, U, V.",
     supn: "Muammo bo’lsa, support bilan bog’laning:"
   },
@@ -1398,6 +1464,8 @@ var T = {
     nyd: "дн.", nyh: "ч.", nym: "мин.", nys: "сек.",
     nyl: "Участники", nyempty: "Свободно", nyend: "Игра завершена", nybtn: "Перейти к покупкам",
     nyleft: "До конца игры осталось", sale: "Скидка",
+    news: "Новости",
+    newsd: "Присоединяйтесь к нашему каналу новостей",
     hintBs: "Например #2PP8Q0V. Допустимы только: 0, 2, 8, 9, P, Y, L, Q, G, R, J, C, U, V.",
     supn: "Если возникла проблема, свяжитесь с поддержкой:"
   },
@@ -1441,6 +1509,8 @@ var T = {
     nyd: "days", nyh: "hours", nym: "min", nys: "sec",
     nyl: "Participants", nyempty: "Open", nyend: "The game has ended", nybtn: "Start shopping",
     nyleft: "Time left until the game ends", sale: "Sale",
+    news: "News",
+    newsd: "Join our news channel",
     hintBs: "Example #2PP8Q0V. Only these characters: 0, 2, 8, 9, P, Y, L, Q, G, R, J, C, U, V.",
     supn: "If there’s a problem, contact support:"
   }
@@ -1737,6 +1807,10 @@ function iconFor(k, it, d) {
   return d.icon ? ICONS[d.icon] : "⭐";
 }
 
+function newsBar() {
+  return '<a class="newsbar" href="https://t.me/htppsstars" target="_blank" rel="noopener"><span class="ni">📰</span><div><b>' +
+         tr("news") + "</b><span>" + tr("newsd") + '</span></div><em>@htppsstars</em></a>';
+}
 function grad(s) {
   var h = 0;
   for (var i = 0; i < s.length; i++) {
@@ -1781,7 +1855,7 @@ function home() {
          "</div><b>" + title(k) + "</b><span>" + sub + "</span></a>";
   });
   h += "</div>";
-  if (top) h += nyBar();
+  if (top) h += nyBar() + newsBar();
   return h;
 }
 
@@ -1920,8 +1994,10 @@ function render(reset) {
     app.innerHTML = home();
   }
   document.getElementById("foot").innerHTML = tr("foot").replace("@" + TG, "@" + ((S.key === "games" || PARENT[S.key] === "games") ? TG_GAMES : TG)) + "<br>" + tr("supn") +
-    ' <a href="https://t.me/masteruz1313" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:700;text-decoration:none">@masteruz1313</a>';
+    ' <a href="https://t.me/masteruz1313" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:700;text-decoration:none">@masteruz1313</a>' +
+    '<br>📰 ' + tr("news") + ': <a href="https://t.me/htppsstars" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:700;text-decoration:none">@htppsstars</a>';
   document.getElementById("supt").textContent = tr("sup");
+  document.getElementById("newst").textContent = tr("news");
   [].forEach.call(document.querySelectorAll("#langs button"), function (b) {
     b.classList.toggle("on", b.dataset.l === S.lang);
   });
