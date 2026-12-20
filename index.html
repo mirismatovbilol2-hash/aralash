@@ -779,6 +779,248 @@ input.bad {
 .tile.big b {
   font-size: 21px;
 }
+/* ===== CHIROYLI DIZAYN ===== */
+.w {
+  max-width: 820px;
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -.5px;
+}
+h2 {
+  font-size: 20px;
+}
+.top {
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+}
+.tile {
+  border-radius: 24px;
+  border: 1px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+              linear-gradient(135deg, rgba(42, 140, 255, .65), rgba(177, 75, 255, .5), rgba(232, 163, 23, .65)) border-box;
+}
+.tile .ic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--acc2) 24%, transparent), color-mix(in srgb, var(--acc) 24%, transparent));
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--acc2) 24%, transparent);
+}
+.tile .ic svg {
+  width: 40px;
+  height: 40px;
+}
+.opt {
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+.opt .p {
+  background: color-mix(in srgb, var(--acc) 16%, transparent);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 15px;
+}
+.opt.on {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--acc2) 14%, var(--card)), color-mix(in srgb, var(--acc) 14%, var(--card)));
+}
+.box {
+  border-radius: 24px;
+  padding: 20px;
+  border: 1px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+              linear-gradient(135deg, rgba(42, 140, 255, .55), rgba(177, 75, 255, .4), rgba(232, 163, 23, .55)) border-box;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .16);
+}
+input {
+  border-radius: 14px;
+  padding: 15px 16px;
+}
+.buy {
+  border-radius: 16px;
+  padding: 17px;
+  font-size: 18px;
+  letter-spacing: .3px;
+}
+.info {
+  list-style: none;
+  padding: 0;
+}
+.info li {
+  position: relative;
+  padding: 12px 14px 12px 42px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+  border: 1px solid var(--line);
+}
+.info li::before {
+  content: "✦";
+  position: absolute;
+  left: 15px;
+  color: var(--acc);
+}
+.av {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.av.show {
+  display: flex;
+  animation: rise .35s both;
+}
+.avc {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .25);
+}
+/* ===== MA'LUMOT TUGMASI ===== */
+.ibtn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  padding: 15px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--tx);
+  font: 700 16px inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s;
+}
+.ibtn:hover {
+  transform: translateY(-2px);
+}
+.ibtn i {
+  font-style: normal;
+  font-size: 22px;
+  color: var(--acc2);
+}
+.ibtn.on {
+  border-color: var(--acc2);
+}
+.ibody {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .4s ease;
+}
+.ibody.open {
+  grid-template-rows: 1fr;
+}
+.ibody > .info {
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+}
+.ibody.open > .info {
+  padding-top: 10px;
+}
+/* ===== MA'LUMOT OYNASI ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, .6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sheet {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: 86vh;
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 24px 20px 20px;
+  transform: translateY(30px) scale(.95);
+  transition: transform .35s cubic-bezier(.2, .9, .2, 1);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+}
+.modal.show .sheet {
+  transform: none;
+}
+.x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--tx);
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+.x:hover {
+  transform: rotate(90deg);
+  background: var(--line);
+}
+.mh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-right: 46px;
+}
+.mi {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--acc2) 24%, transparent), color-mix(in srgb, var(--acc) 24%, transparent));
+}
+.mi svg {
+  width: 36px;
+  height: 36px;
+}
+.mh h3 {
+  margin: 0;
+  font-size: 22px;
+}
 /* ===== SUPPORT TUGMASI ===== */
 .sup {
   position: fixed;
@@ -822,6 +1064,7 @@ svg {
 </head>
 <body>
 <div class="bg"><i></i><i></i><i></i></div>
+<div id="modal" class="modal"><div class="sheet" id="sheet"></div></div>
 <div id="intro">
   <div class="stage">
     <div class="ring"></div>
@@ -852,7 +1095,7 @@ svg {
   </div>
   <div id="app"></div>
   <div class="foot" id="foot"></div>
-  <a class="sup" href="https://t.me/mrdjnvvw" target="_blank" rel="noopener">🛡️ <span id="supt"></span></a>
+  <a class="sup" href="https://t.me/masteruz1313" target="_blank" rel="noopener">🛡️ <span id="supt"></span></a>
 </div>
 <script>
 // ====== SOZLAMALAR ======
@@ -890,6 +1133,7 @@ var T = {
     tg: "Telegram", games: "O’yinlar", standoff: "Standoff 2 Gold",
     tgsub: "Gift, Stars va Premium", gamesub: "Robux, UC va Standoff 2 Gold",
     fSo: "Standoff 2 ID", hintSo: "ID faqat raqam, 7–12 ta.",
+    starsq: "Telegram Stars nima qilib beradi?",
     supn: "Muammo bo’lsa, support bilan bog’laning:"
   },
   ru: {
@@ -921,6 +1165,7 @@ var T = {
     tg: "Telegram", games: "Игры", standoff: "Standoff 2 Gold",
     tgsub: "Подарки, Stars и Premium", gamesub: "Robux, UC и Standoff 2 Gold",
     fSo: "ID Standoff 2", hintSo: "ID только цифры, 7–12 штук.",
+    starsq: "Что дают Telegram Stars?",
     supn: "Если возникла проблема, свяжитесь с поддержкой:"
   },
   en: {
@@ -952,6 +1197,7 @@ var T = {
     tg: "Telegram", games: "Games", standoff: "Standoff 2 Gold",
     tgsub: "Gifts, Stars and Premium", gamesub: "Robux, UC and Standoff 2 Gold",
     fSo: "Standoff 2 ID", hintSo: "ID must be digits only, 7–12 long.",
+    starsq: "What do Telegram Stars do?",
     supn: "If there’s a problem, contact support:"
   }
 };
@@ -960,13 +1206,16 @@ var T = {
 var INFO = {
   stars: {
     uz: ["Stars — Telegram ichidagi rasmiy raqamli valyuta.",
-         "Bot, mini-ilova va kanallardagi pullik kontent uchun ishlatiladi.",
+         "Bot va mini-ilovalarda raqamli mahsulot va xizmatlar uchun to’lov qilasiz.",
+         "Pullik kanal va pullik media uchun, shuningdek kontent yaratuvchilarga sovg’a (tip) sifatida ishlatiladi.",
          "Stars ko’rsatilgan username’ga o’tkaziladi. Username to’g’ri ekanini tekshiring."],
     ru: ["Stars — официальная цифровая валюта внутри Telegram.",
-         "Используются для платного контента в ботах, мини-приложениях и каналах.",
+         "В ботах и мини-приложениях можно оплачивать цифровые товары и услуги.",
+         "Нужны для платных каналов и медиа, а также для донатов авторам.",
          "Stars зачисляются на указанный username. Проверьте, что он верный."],
     en: ["Stars are Telegram’s official in-app digital currency.",
-         "Used for paid content in bots, mini apps and channels.",
+         "In bots and mini apps you pay for digital goods and services.",
+         "Also used for paid channels and media, and to tip creators.",
          "Stars are sent to the username you enter. Double-check it."]
   },
   premium: {
@@ -1068,7 +1317,7 @@ var MENU = {
   games: ["robux", "pubg", "standoff"]
 };
 var CAT = {
-  tg: { e: "✈️", s: "tgsub" },
+  tg: { e: "✈️", icon: "tg", s: "tgsub" },
   games: { e: "🎮", s: "gamesub" }
 };
 var PARENT = {
@@ -1085,8 +1334,11 @@ var ICONS = {
 
 ICONS.gold = '<svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#f5c542" stroke="#9a6b00" stroke-width="2.5"/><circle cx="20" cy="20" r="11" fill="none" stroke="#9a6b00" stroke-width="1.5"/><text x="20" y="25" text-anchor="middle" font-size="14" font-weight="900" font-family="Arial" fill="#7a5200">G</text></svg>';
 
+ICONS.tg = '<svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path fill="#2AABEE" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>';
+
 // ====== HOLAT ======
 var S = { lang: "uz", theme: "", sel: -1, val: "", key: "home" };
+var starsShown = false;
 
 function load() {
   try {
@@ -1117,6 +1369,42 @@ function esc(s) {
   return String(s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
   });
+}
+// ====== MA'LUMOT OYNASI ======
+function openInfo(k) {
+  var d = D[k];
+  var h = '<button class="x" id="mx" aria-label="close">✕</button>';
+  h += '<div class="mh"><div class="mi">' + (d.icon ? ICONS[d.icon] : d.e) + "</div><h3>" + (k === "stars" ? tr("starsq") : title(k)) + '</h3></div><ul class="info">';
+  INFO[k][S.lang].forEach(function (x) {
+    h += "<li>" + x + "</li>";
+  });
+  h += "</ul>";
+  document.getElementById("sheet").innerHTML = h;
+  var m = document.getElementById("modal");
+  m.classList.add("show");
+  document.body.classList.add("lock");
+  document.getElementById("mx").onclick = closeInfo;
+  m.onclick = function (ev) {
+    if (ev.target === m) closeInfo();
+  };
+}
+function closeInfo() {
+  var m = document.getElementById("modal");
+  if (!m.classList.contains("show")) return;
+  m.classList.remove("show");
+  document.body.classList.remove("lock");
+}
+window.addEventListener("hashchange", closeInfo);
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") closeInfo();
+});
+
+function grad(s) {
+  var h = 0;
+  for (var i = 0; i < s.length; i++) {
+    h = (h * 31 + s.charCodeAt(i)) % 360;
+  }
+  return "linear-gradient(135deg, hsl(" + h + ",80%,58%), hsl(" + ((h + 60) % 360) + ",80%,45%))";
 }
 function title(k) {
   return tr(k);
@@ -1184,14 +1472,11 @@ function page(k) {
   h += '<div class="box"><label for="f">' + tr(d.f) + "</label>";
   h += '<input id="f" autocomplete="off" spellcheck="false" placeholder="' + (k === "pubg" ? tr("phId") : d.ph) + '"' +
        (d.v === "id" || d.v === "so" ? ' inputmode="numeric"' : "") + ' value="' + esc(S.val) + '">';
-  h += '<div class="st" id="st"></div>';
+  h += (d.v === "user" ? '<div class="av" id="av"></div>' : "") + '<div class="st" id="st"></div>';
   h += '<div class="sum" id="sum"></div>';
   h += '<button class="buy" id="buy" disabled>' + tr("buy") + "</button></div>";
-  h += "<h2>" + tr("info") + '</h2><ul class="info">';
-  INFO[k][S.lang].forEach(function (x) {
-    h += "<li>" + x + "</li>";
-  });
-  return h + "</ul>";
+  h += '<button class="ibtn" id="ibtn"><span>ℹ️ ' + tr("info") + '</span><i>›</i></button>';
+  return h;
 }
 
 // ====== YANGILASH ======
@@ -1207,6 +1492,18 @@ function refresh() {
   f.className = r.empty ? "" : r.ok ? "good" : "bad";
   st.className = "st " + (r.empty ? "" : r.ok ? "good" : "bad");
   st.textContent = r.empty ? "" : r.ok ? tr("good") : tr("bad") + " — " + r.hint;
+  var av = document.getElementById("av");
+  if (av) {
+    var nm = f.value.trim().replace(/^@/, "");
+    if (r.ok) {
+      av.innerHTML = '<span class="avc" style="background:' + grad(nm) + '">' + esc(nm.charAt(0).toUpperCase()) +
+                     "</span><b>@" + esc(nm) + "</b>";
+      av.classList.add("show");
+    } else {
+      av.innerHTML = "";
+      av.classList.remove("show");
+    }
+  }
   if (S.sel >= 0) {
     var it = d.items[S.sel];
     var name = k === "gifts" ? GIFT_NAMES[S.lang][it[0]] :
@@ -1224,6 +1521,15 @@ function bind() {
   var opts = document.getElementById("opts");
   var f = document.getElementById("f");
   var buy = document.getElementById("buy");
+  document.getElementById("ibtn").onclick = function () {
+    openInfo(k);
+  };
+  if (k === "stars" && !starsShown && !document.body.classList.contains("lock")) {
+    starsShown = true;
+    setTimeout(function () {
+      openInfo("stars");
+    }, 350);
+  }
   opts.onclick = function (ev) {
     var t = ev.target.closest(".opt");
     if (!t) return;
@@ -1267,7 +1573,7 @@ function render(reset) {
     app.innerHTML = home();
   }
   document.getElementById("foot").innerHTML = tr("foot").replace("@" + TG, "@" + ((S.key === "games" || PARENT[S.key] === "games") ? TG_GAMES : TG)) + "<br>" + tr("supn") +
-    ' <a href="https://t.me/mrdjnvvw" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:700;text-decoration:none">@mrdjnvvw</a>';
+    ' <a href="https://t.me/masteruz1313" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:700;text-decoration:none">@masteruz1313</a>';
   document.getElementById("supt").textContent = tr("sup");
   [].forEach.call(document.querySelectorAll("#langs button"), function (b) {
     b.classList.toggle("on", b.dataset.l === S.lang);
