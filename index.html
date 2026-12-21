@@ -1538,7 +1538,7 @@ var T = {
     pop: "Ommabop",
     sup: "Yordam",
     tg: "Telegram", games: "O’yinlar",
-    tgsub: "Gift, Stars va Premium", gamesub: "Robux, UC va Brawl Stars Gems",
+    tgsub: "Gift, Stars va Premium", gamesub: "Robux, UC, Brawl Stars Gems va FC",
     starsq: "Telegram Stars nima qilib beradi?",
     brawl: "Brawl Stars Gems", fBs: "Brawl Stars bilan bog’langan Gmail", best: "Eng chegirmali", buyMail: "Email orqali sotib olish",
     ny: "Yangi yil o’yini", nyb: "{min} dan ortiq xarid qiling va ro’yxatga kiring!",
@@ -1555,7 +1555,8 @@ var T = {
     supn: "Muammo bo’lsa, support bilan bog’laning:",
     acc: "Akkauntlar", accsub: "Tayyor akkauntlar sotuvda", accOne: "Akkaunt",
     accView: "Akkauntni ko’rish", accBuy: "Akkauntni sotib olish", accShots: "Akkaunt rasmlari",
-    accSell: "Akkauntingizni soting", accSellD: "Akkauntingizni biz orqali soting, admin bilan bog’laning", accSellMsg: "Salom! Akkauntimni sotmoqchiman."
+    accSell: "Akkauntingizni soting", accSellD: "Akkauntingizni biz orqali soting, admin bilan bog’laning", accSellMsg: "Salom! Akkauntimni sotmoqchiman.",
+    fc: "FIFA FC Points", fFc: "EA akkaunt (Gmail yoki EA ID)", phFc: "Gmail yoki EA ID", hintFc: "EA akkaunt Gmail’ini yoki EA ID’ni to’g’ri yozing."
   },
   ru: {
     sub: "Выберите нужный раздел. Заказ быстро оформляется через Telegram.",
@@ -1584,7 +1585,7 @@ var T = {
     pop: "Популярный",
     sup: "Поддержка",
     tg: "Telegram", games: "Игры",
-    tgsub: "Подарки, Stars и Premium", gamesub: "Robux, UC и Brawl Stars Gems",
+    tgsub: "Подарки, Stars и Premium", gamesub: "Robux, UC, Brawl Stars Gems и FC",
     starsq: "Что дают Telegram Stars?",
     brawl: "Brawl Stars Gems", fBs: "Gmail, привязанный к Brawl Stars", best: "Лучшая скидка", buyMail: "Купить через Email",
     ny: "Новогодняя игра", nyb: "Купите более чем на {min} и попадите в список!",
@@ -1601,7 +1602,8 @@ var T = {
     supn: "Если возникла проблема, свяжитесь с поддержкой:",
     acc: "Аккаунты", accsub: "Готовые аккаунты в продаже", accOne: "Аккаунт",
     accView: "Посмотреть аккаунт", accBuy: "Купить аккаунт", accShots: "Скриншоты аккаунта",
-    accSell: "Продайте свой аккаунт", accSellD: "Продайте аккаунт через нас, свяжитесь с админом", accSellMsg: "Здравствуйте! Хочу продать свой аккаунт."
+    accSell: "Продайте свой аккаунт", accSellD: "Продайте аккаунт через нас, свяжитесь с админом", accSellMsg: "Здравствуйте! Хочу продать свой аккаунт.",
+    fc: "FIFA FC Points", fFc: "Аккаунт EA (Gmail или EA ID)", phFc: "Gmail или EA ID", hintFc: "Введите Gmail аккаунта EA или EA ID."
   },
   en: {
     sub: "Choose a section. Your order is placed quickly through Telegram.",
@@ -1630,7 +1632,7 @@ var T = {
     pop: "Popular",
     sup: "Support",
     tg: "Telegram", games: "Games",
-    tgsub: "Gifts, Stars and Premium", gamesub: "Robux, UC and Brawl Stars Gems",
+    tgsub: "Gifts, Stars and Premium", gamesub: "Robux, UC, Brawl Stars Gems and FC",
     starsq: "What do Telegram Stars do?",
     brawl: "Brawl Stars Gems", fBs: "Gmail linked to Brawl Stars", best: "Best discount", buyMail: "Buy via Email",
     ny: "New Year game", nyb: "Spend over {min} and join the list!",
@@ -1647,7 +1649,8 @@ var T = {
     supn: "If there’s a problem, contact support:",
     acc: "Accounts", accsub: "Ready-made accounts for sale", accOne: "Account",
     accView: "View account", accBuy: "Buy account", accShots: "Account screenshots",
-    accSell: "Sell your account", accSellD: "Sell your account through us, contact the admin", accSellMsg: "Hello! I want to sell my account."
+    accSell: "Sell your account", accSellD: "Sell your account through us, contact the admin", accSellMsg: "Hello! I want to sell my account.",
+    fc: "FIFA FC Points", fFc: "EA account (Gmail or EA ID)", phFc: "Gmail or EA ID", hintFc: "Enter the EA account Gmail or EA ID."
   }
 };
 
@@ -1724,6 +1727,18 @@ var INFO = {
   }
 };
 
+INFO.fc = {
+  uz: ["FC Points — FIFA (EA SPORTS FC) o’yinidagi valyuta: o’yinchi paketlari, Ultimate Team va boshqa narsalar uchun.",
+       "Buyurtma uchun EA akkauntingizga bog’langan Gmail yoki EA ID kerak. Parolni hech kimga bermang.",
+       "Ma’lumot xato bo’lsa, FC Points boshqa akkauntga ketishi mumkin. FC Points to’lovdan so’ng tushiriladi."],
+  ru: ["FC Points — валюта игры FIFA (EA SPORTS FC): наборы игроков, Ultimate Team и многое другое.",
+       "Для заказа нужен Gmail, привязанный к аккаунту EA, или EA ID. Никому не передавайте пароль.",
+       "При ошибке в данных FC Points могут уйти на чужой аккаунт. FC Points зачисляются после оплаты."],
+  en: ["FC Points are the currency of FIFA (EA SPORTS FC): player packs, Ultimate Team and more.",
+       "The Gmail linked to your EA account or your EA ID is required. Never share your password.",
+       "Wrong details may send FC Points to another account. FC Points are delivered after payment."]
+};
+
 // ====== MAHSULOTLAR ======
 var GIFT_NAMES = {
   uz: ["Yurak", "Ayiqcha", "Sovg’a qutisi", "Atirgul", "Tort", "Guldasta", "Raketa", "Shampan", "Kubok", "Uzuk", "Olmos"],
@@ -1760,11 +1775,16 @@ var D = {
   }
 };
 
+D.fc = {
+  e: "⚽", f: "fFc", ph: "Gmail / EA ID", unit: "FC", v: "ea", icon: "fc",
+  items: [[40, 18754], [100, 24746], [500, 65479, 20], [1000, 120749, 70], [2000, 225743, 200], [5000, 550479, 750]]
+};
+
 // ====== MENYU TUZILMASI ======
 var MENU = {
   home: ["tg", "games", "acc"],
   tg: ["stars", "premium", "gifts"],
-  games: ["robux", "pubg", "brawl"]
+  games: ["robux", "pubg", "brawl", "fc"]
 };
 var CAT = {
   tg: { e: "✈️", icon: "tg", s: "tgsub" },
@@ -1776,7 +1796,7 @@ var SALE = {};
 var OLD = {};
 var PARENT = {
   stars: "tg", premium: "tg", gifts: "tg",
-  robux: "games", pubg: "games", brawl: "games",
+  robux: "games", pubg: "games", brawl: "games", fc: "games",
   tg: "home", games: "home", ny: "home", acc: "home"
 };
 
@@ -1791,6 +1811,8 @@ ICONS.gold = '<svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy
 ICONS.tg = '<svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path fill="#2AABEE" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>';
 
 ICONS.gem = '<svg width="34" height="34" viewBox="0 0 40 40"><polygon points="20,4 33,14 28,34 12,34 7,14" fill="#2fe27a" stroke="#0a7a3a" stroke-width="2" stroke-linejoin="round"/><polygon points="20,4 27,14 20,34 13,14" fill="#b6ffd1" opacity=".55"/><path d="M7 14h26" stroke="#0a7a3a" stroke-width="1.5"/></svg>';
+
+ICONS.fc = '<svg width="34" height="34" viewBox="0 0 40 40"><rect x="3" y="6" width="34" height="28" rx="7" fill="#17c964" stroke="#0a6b35" stroke-width="2"/><text x="20" y="26" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial" fill="#04230f">FC</text></svg>';
 
 // ====== HOLAT ======
 var S = { lang: "uz", theme: "", sel: -1, val: "", key: "home" };
@@ -2024,6 +2046,9 @@ function check(type, raw) {
   if (type === "rb") {
     return { ok: /^[A-Za-z0-9_]{3,20}$/.test(v) && !/^_|_$/.test(v), hint: tr("hintRb") };
   }
+  if (type === "ea") {
+    return { ok: /^[A-Za-z0-9._%+-]{3,64}@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v) || /^[A-Za-z0-9._-]{3,32}$/.test(v), hint: tr("hintFc") };
+  }
   if (type === "mail") {
     return { ok: /^[A-Za-z0-9._%+-]{3,64}@gmail\.com$/i.test(v), hint: tr("hintBs") };
   }
@@ -2062,6 +2087,7 @@ function optHtml(k, it, i) {
   var badge = "";
   if (k === "stars" && it[0] === 250) badge = ' <em class="badge">' + tr("pop") + "</em>";
   if (k === "brawl" && it[0] === 170) badge = ' <em class="badge">' + tr("best") + "</em>";
+  if (k === "fc" && it[0] === 500) badge = ' <em class="badge">' + tr("best") + "</em>";
   var sale = SALE[k] && SALE[k].indexOf(it[0]) >= 0;
   if (sale) badge = ' <em class="badge sale">' + tr("sale") + "</em>";
   var old = sale && OLD[k] && OLD[k][it[0]] ? "<s>" + fmt(OLD[k][it[0]]) + "</s>" : "";
@@ -2080,7 +2106,7 @@ function page(k) {
   });
   h += "</div>";
   h += '<div class="box"><label for="f">' + tr(d.f) + "</label>";
-  h += '<input id="f" autocomplete="off" spellcheck="false" placeholder="' + (k === "pubg" ? tr("phId") : d.ph) + '"' +
+  h += '<input id="f" autocomplete="off" spellcheck="false" placeholder="' + (k === "pubg" ? tr("phId") : k === "fc" ? tr("phFc") : d.ph) + '"' +
        (d.v === "id" ? ' inputmode="numeric"' : d.v === "mail" ? ' inputmode="email" autocapitalize="off"' : "") + ' value="' + esc(S.val) + '">';
   h += (d.v === "user" ? '<div class="av" id="av"></div>' : "") + '<div class="st" id="st"></div>';
   h += '<div class="sum" id="sum"></div>';
