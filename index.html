@@ -1373,6 +1373,21 @@ svg {
   <a class="sup" href="https://t.me/masteruz1313" target="_blank" rel="noopener">🛡️ <span id="supt"></span></a>
 </div>
 <script>
+// ====== XATO BO'LSA KIRISH OYNASIDA KO'RSATISH ======
+function showErr(msg) {
+  try {
+    var i = document.getElementById("intro");
+    if (!i) return;
+    var d = document.createElement("div");
+    d.style.cssText = "position:absolute;left:12px;right:12px;bottom:14px;font:12px monospace;color:#ff9aa2;text-align:center;z-index:5";
+    d.textContent = "JS xato: " + msg;
+    i.appendChild(d);
+  } catch (e) {}
+}
+window.onerror = function (msg, src, line) {
+  showErr(msg + " (qator " + line + ")");
+};
+
 // ====== SOZLAMALAR ======
 var TG = "mmbilol20";
 var TG_GAMES = "masteruz1313";
@@ -1593,30 +1608,30 @@ var GIFT_NAMES = {
 var D = {
   stars: {
     e: "⭐", f: "fUser", ph: "@username", unit: "Stars", v: "user",
-    items: [[50, 13790], [75, 19190], [100, 24490], [150, 35090], [200, 46000], [250, 58000], [350, 78000], [500, 117000]]
+    items: [[50, 13790], [75, 19190], [100, 24490], [150, 36000], [200, 46000], [250, 61767], [350, 80847], [500, 120000]]
   },
   premium: {
     e: "💎", f: "fUser", ph: "@username", unit: "", v: "user",
-    items: [[3, 180000, 60000, "🎁"], [6, 234690, 39115, "📦"], [12, 425000, 35417, "💎"]]
+    items: [[3, 190936, 63645, "🎁"], [6, 245626, 40938, "📦"], [12, 435936, 36328, "💎"]]
   },
   gifts: {
     e: "🎁", f: "fRecv", ph: "@username", unit: "", v: "user",
     emo: ["❤️", "🧸", "🎁", "🌹", "🎂", "💐", "🚀", "🍾", "🏆", "💍", "💎"],
-    items: [[0, 4190], [1, 4190], [2, 6490], [3, 6490], [4, 12290], [5, 12290],
-            [6, 12290], [7, 12290], [8, 23490], [9, 23490], [10, 23490]]
+    items: [[0, 5764], [1, 5764], [2, 7548], [3, 7548], [4, 14737], [5, 14737],
+            [6, 14737], [7, 14737], [8, 25398], [9, 25398], [10, 25398]]
   },
   robux: {
     e: "🟡", f: "fRb", ph: "Roblox nick", unit: "Robux", v: "rb", icon: "robux",
-    items: [[40, 12769], [80, 20989], [500, 75424], [800, 135452], [1000, 150945], [1500, 300763]]
+    items: [[40, 14347], [80, 22567], [500, 77002], [800, 137030], [1000, 152523], [1500, 302341]]
   },
   pubg: {
     e: "🎯", f: "fId", ph: "5123456789", unit: "UC", v: "id", icon: "uc",
-    items: [[30, 10745], [60, 14254], ["300 + 25", 65674, 25]]
+    items: [[30, 12323], [60, 15832], ["300 + 25", 67252, 25]]
   },
   brawl: {
     e: "💚", f: "fBs", ph: "name@gmail.com", unit: "Gems", v: "mail", icon: "gem",
-    items: [[30, 35500], [80, 85462], [170, 180638], [360, 330736], [950, 800999],
-            ["Brawl Pass", 75000, 0, "pass"], ["Brawl Pass Plus", 120000, 0, "pass"], ["Pro Pass", 185000, 0, "pass"]]
+    items: [[30, 37078], [80, 87040], [170, 182216], [360, 332314], [950, 802577],
+            ["Brawl Pass", 76578, 0, "pass"], ["Brawl Pass Plus", 121578, 0, "pass"], ["Pro Pass", 186578, 0, "pass"]]
   }
 };
 
@@ -2010,9 +2025,13 @@ document.getElementById("theme").onclick = function () {
   applyTheme();
 };
 window.addEventListener("hashchange", route);
-load();
-applyTheme();
-route();
+try {
+  load();
+  applyTheme();
+  route();
+} catch (e) {
+  showErr(e && e.message ? e.message : e);
+}
 
 // ====== QOR YOG'ISHI ======
 (function () {
@@ -2073,12 +2092,16 @@ route();
   setTimeout(function () {
     intro.style.display = "none";
   }, 2700);
-  gate.onclick = function (ev) {2ц1ё0
+  gate.onclick = function (ev) {
     var b = ev.target.closest("button");
     if (!b) return;
     S.lang = b.dataset.l;
-    save();
-    render(false);
+    try {
+      save();
+      render(false);
+    } catch (e) {
+      showErr(e && e.message ? e.message : e);
+    }
     gate.classList.remove("show");
     gate.classList.add("out");
     document.body.classList.remove("lock");
