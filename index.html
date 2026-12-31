@@ -2066,6 +2066,7 @@ function title(k) {
   return tr(k);
 }
 function contactFor(k) {
+  if (k === "stars") return "mmmbbbb20";
   if (k === "acc") return TG_ACC;
   if (k === "games" || PARENT[k] === "games") return TG_GAMES;
   return TG;
